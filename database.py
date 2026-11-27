@@ -1,7 +1,8 @@
-
 import sqlite3
+import os
 
-DATABASE_NAME = "women_safety.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE_NAME = os.path.join(BASE_DIR, "women_safety.db")
 
 
 def get_connection():
