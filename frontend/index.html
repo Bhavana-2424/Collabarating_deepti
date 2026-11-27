@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SafeHer — Women Safety Platform</title>
+<meta name="description" content="SafeHer: book verified female drivers and view safety-zone information." />
+<style>
+/* ============================================================
+   SafeHer UI  —  Member 1 (Frontend/UI)
+   Single-file app. No build step, no CDN (works offline).
+   ============================================================ */
+:root{
+  --bg:#0b0518;
+  --bg2:#150a2e;
+  --card:rgba(255,255,255,.055);
+  --card-solid:#1b1136;
+  --stroke:rgba(255,255,255,.11);
+  --text:#f6f3ff;
+  --muted:#a99fc4;
+  --pink:#ff4d8d;
+  --pink-soft:rgba(255,77,141,.14);
+  --purple:#8b5cf6;
+  --violet:#a78bfa;
+  --orange:#ff8a3d;
+  --teal:#22d3ee;
+  --green:#34d399;
+  --red:#fb7185;
+  --amber:#fbbf24;
+  --grad:linear-gradient(135deg,#ff4d8d 0%,#a855f7 55%,#6366f1 100%);
+  --grad-2:linear-gradient(135deg,#ff8a3d,#ff4d8d 60%,#a855f7);
+  --radius:18px;
+  --shadow:0 18px 45px -18px rgba(0,0,0,.75);
+  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--font);color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* animated background blobs */
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(1200px 600px at 10% -10%,#2a0f4d 0%,transparent 60%),
+  radial-gradient(900px 500px at 100% 0%,#3a0d33 0%,transparent 55%),
+  linear-gradient(160deg,#0b0518 0%,#120827 50%,#0d0620 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 18s ease-in-out infinite}
+.blob.b1{width:420px;height:420px;background:#ff4d8d;top:-120px;left:-100px}
+.blob.b2{width:380px;height:380px;background:#8b5cf6;bottom:-140px;right:-90px;animation-delay:-6s}
+.blob.b3{width:300px;height:300px;background:#22d3ee;top:45%;left:55%;opacity:.25;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+
+a{color:inherit}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+button{cursor:pointer;border:0;background:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:20px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- reusable ---------- */
+.glass{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;
+  transition:transform .15s ease, box-shadow .2s, filter .2s, background .2s;
+  border:1px solid transparent;white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 26px -12px rgba(255,77,141,.9)}
+.btn-primary:hover{filter:brightness(1.09);box-shadow:0 16px 32px -12px rgba(168,85,247,.95)}
+.btn-ghost{background:rgba(255,255,255,.07);border-color:var(--stroke);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.13)}
+.btn-soft{background:var(--pink-soft);color:#ffb3cd;border-color:rgba(255,77,141,.35)}
+.btn-danger{background:rgba(251,113,133,.15);color:#ffc2cc;border-color:rgba(251,113,133,.4)}
+.btn-sm{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:700;letter-spacing:.2px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.06);color:var(--muted)}
+.chip.pink{background:var(--pink-soft);color:#ffa8c6;border-color:rgba(255,77,141,.35)}
+.chip.green{background:rgba(52,211,153,.14);color:#6ee7b7;border-color:rgba(52,211,153,.35)}
+.chip.amber{background:rgba(251,191,36,.14);color:#fcd34d;border-color:rgba(251,191,36,.35)}
+.chip.teal{background:rgba(34,211,238,.14);color:#67e8f9;border-color:rgba(34,211,238,.35)}
+.chip.red{background:rgba(251,113,133,.14);color:#fda4af;border-color:rgba(251,113,133,.35)}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.input,select.input,textarea.input{
+  width:100%;padding:12px 14px;border-radius:12px;background:rgba(9,4,20,.62);
+  border:1px solid var(--stroke);color:var(--text);outline:none;transition:.18s}
+.input::placeholder{color:#6f6490}
+.input:focus{border-color:rgba(255,77,141,.7);box-shadow:0 0 0 4px rgba(255,77,141,.13);background:rgba(9,4,20,.85)}
+.input.invalid{border-color:var(--red);box-shadow:0 0 0 4px rgba(251,113,133,.14)}
+select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a99fc4 50%),linear-gradient(135deg,#a99fc4 50%,transparent 50%);
+  background-position:calc(100% - 20px) 20px,calc(100% - 14px) 20px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.err{color:#fda4af;font-size:12px;min-height:14px;font-weight:600}
+.help{font-size:11.5px;color:#7d7299}
+.hr{height:1px;background:var(--stroke);margin:20px 0;border:0}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+.muted{color:var(--muted)}
+.center{display:flex;align-items:center;justify-content:center}
+.row{display:flex;align-items:center;gap:10px}
+.wrap{flex-wrap:wrap}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.grid{display:grid;gap:16px}
+
+/* ---------- AUTH ---------- */
+#auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;
+  padding:40px clamp(20px,6vw,90px)}
+.brand-hero{max-width:520px}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo-mark{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;
+  box-shadow:0 12px 28px -10px rgba(255,77,141,.9);font-size:22px}
+.logo-text{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.logo-text span{background:var(--grad-2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;letter-spacing:-1.4px}
+.brand-hero h1 em{font-style:normal;background:var(--grad-2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-hero p{color:var(--muted);font-size:16px;line-height:1.65;margin:16px 0 26px;max-width:460px}
+.pill-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.pill{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke)}
+.pill b{color:#ffb3cd}
+.auth-card{width:100%;max-width:430px;margin-inline:auto;padding:28px}
+.tabs{display:flex;gap:6px;background:rgba(0,0,0,.3);padding:5px;border-radius:14px;margin-bottom:22px}
+.tabs button{flex:1;padding:10px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.tabs button.active{background:var(--grad);color:#fff;box-shadow:0 10px 22px -12px rgba(168,85,247,.9)}
+.demo-hint{margin-top:16px;font-size:12px;color:#8b80a8;background:rgba(139,92,246,.1);
+  border:1px dashed rgba(139,92,246,.45);border-radius:12px;padding:10px 12px;line-height:1.6}
+@media(max-width:900px){
+  #auth{grid-template-columns:1fr;padding-top:28px;gap:24px}
+  .brand-hero{display:none}
+}
+
+/* ---------- APP SHELL ---------- */
+#app{display:none;min-height:100vh}
+#app.on{display:grid;grid-template-columns:252px 1fr;grid-template-rows:68px 1fr;
+  grid-template-areas:"brand top" "side main"}
+.topbar{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 26px;border-bottom:1px solid var(--stroke);background:rgba(11,5,24,.6);
+  backdrop-filter:blur(16px);position:sticky;top:0;z-index:30}
+.sidebar{grid-area:side;border-right:1px solid var(--stroke);padding:18px 14px;
+  display:flex;flex-direction:column;gap:6px;background:rgba(11,5,24,.45);position:sticky;top:68px;height:calc(100vh - 68px)}
+.brand-slot{grid-area:brand;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--stroke);
+  border-right:1px solid var(--stroke);background:rgba(11,5,24,.6);backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:31}
+.nav-btn{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:12px;
+  color:var(--muted);font-weight:600;font-size:13.5px;text-align:left;width:100%;transition:.16s;position:relative}
+.nav-btn svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.nav-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.nav-btn.active{background:var(--pink-soft);color:#ffd0e0}
+.nav-btn.active::before{content:"";position:absolute;left:0;top:22%;height:56%;width:3px;border-radius:3px;background:var(--grad-2)}
+.nav-badge{margin-left:auto;background:var(--grad);color:#fff;font-size:10.5px;font-weight:800;
+  padding:2px 7px;border-radius:999px}
+.nav-section{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#5e5480;
+  font-weight:800;padding:16px 13px 6px}
+.sos-btn{margin-top:auto;background:linear-gradient(135deg,#ff3b6b,#ff7a3d);color:#fff;font-weight:800;
+  padding:13px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 14px 30px -14px rgba(255,59,107,.95)}
+.main{grid-area:main;padding:26px clamp(16px,3vw,34px) 70px;overflow-x:hidden}
+.page{display:none;animation:fadeUp .34s ease both}
+.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:999px;
+  border:1px solid var(--stroke);background:rgba(255,255,255,.06)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;
+  background:var(--grad);color:#fff;flex:none;overflow:hidden}
+.avatar.lg{width:74px;height:74px;font-size:26px}
+.avatar.sm{width:26px;height:26px;font-size:11px}
+.avatar.teal{background:linear-gradient(135deg,#22d3ee,#3b82f6)}
+.avatar.green{background:linear-gradient(135deg,#34d399,#10b981)}
+.avatar.orange{background:linear-gradient(135deg,#ff8a3d,#f43f5e)}
+.avatar.purple{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+
+.page-head{margin-bottom:22px}
+.page-head h2{font-size:clamp(22px,2.6vw,29px);font-weight:800;letter-spacing:-.8px}
+.page-head p{color:var(--muted);font-size:14px;margin:7px 0 0}
+
+/* ---------- HERO / STATS ---------- */
+.hero{position:relative;overflow:hidden;padding:30px 30px;border-radius:22px;margin-bottom:22px;
+  background:linear-gradient(120deg,rgba(255,77,141,.24),rgba(139,92,246,.2) 48%,rgba(34,211,238,.14));
+  border:1px solid rgba(255,255,255,.14)}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,138,61,.55),transparent 68%);filter:blur(18px)}
+.hero h3{font-size:clamp(19px,2.3vw,26px);font-weight:800;letter-spacing:-.6px;max-width:560px}
+.hero p{color:#e7dcff;font-size:14px;margin:9px 0 18px;max-width:520px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin-bottom:22px}
+.stat{padding:17px 18px;border-radius:16px;position:relative;overflow:hidden}
+.stat .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800}
+.stat .v{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-1px}
+.stat .v small{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}
+.stat .bar{height:5px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:6px;background:var(--grad)}
+
+/* ---------- DRIVER CARDS ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;
+  stroke:var(--muted);fill:none;stroke-width:2}
+.search-wrap .input{padding-left:40px}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip-btn{padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);
+  border:1px solid var(--stroke);background:rgba(255,255,255,.05);transition:.16s}
+.chip-btn:hover{color:var(--text);border-color:rgba(255,77,141,.5)}
+.chip-btn.on{background:var(--grad);color:#fff;border-color:transparent}
+.driver-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:16px}
+.driver-card{padding:18px;border-radius:18px;display:flex;flex-direction:column;gap:13px;
+  transition:transform .2s, box-shadow .25s, border-color .2s;position:relative;overflow:hidden}
+.driver-card:hover{transform:translateY(-4px);border-color:rgba(255,77,141,.45);
+  box-shadow:0 24px 46px -22px rgba(255,77,141,.55)}
+.driver-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad-2);opacity:.85}
+.dc-top{display:flex;gap:13px;align-items:center}
+.dc-name{font-weight:800;font-size:15.5px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.verify{width:15px;height:15px;border-radius:50%;background:rgba(34,211,238,.2);display:grid;place-items:center;
+  color:#67e8f9;font-size:9px;font-weight:900;flex:none}
+.dc-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.dc-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}
+.dc-meta div{background:rgba(0,0,0,.24);border-radius:10px;padding:8px 10px}
+.dc-meta b{display:block;font-size:13px;margin-top:2px;color:var(--text)}
+.dc-meta span{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.dc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.price{font-weight:800;font-size:14px}
+.price small{color:var(--muted);font-weight:600;font-size:11px}
+.stars{color:#fbbf24;font-size:12px;font-weight:700}
+.empty{padding:52px 20px;text-align:center;border-radius:18px;border:1px dashed var(--stroke);color:var(--muted)}
+.empty .big{font-size:40px;margin-bottom:10px}
+
+/* ---------- BOOKING / FORM LAYOUT ---------- */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+@media(max-width:1050px){.two-col{grid-template-columns:1fr}}
+.card-pad{padding:22px}
+.card-title{font-size:15.5px;font-weight:800;margin-bottom:4px;letter-spacing:-.2px}
+.card-sub{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.summary{display:flex;flex-direction:column;gap:11px;font-size:13px}
+.summary .r{display:flex;justify-content:space-between;gap:14px;color:var(--muted)}
+.summary .r b{color:var(--text);text-align:right}
+.summary .total{border-top:1px dashed var(--stroke);padding-top:12px;margin-top:4px;font-size:15px}
+.summary .total b{font-size:17px}
+/* fare estimate cards */
+.fare-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px}
+.fare-opt{padding:12px 10px;border-radius:13px;border:1px solid var(--stroke);background:rgba(0,0,0,.22);
+  text-align:center;transition:.16s;font-size:12px}
+.fare-opt:hover{border-color:rgba(255,77,141,.5)}
+.fare-opt.on{border-color:rgba(255,77,141,.85);background:var(--pink-soft);box-shadow:0 0 0 3px rgba(255,77,141,.11)}
+.fare-opt .ic{font-size:19px}
+.fare-opt .nm{font-weight:800;margin:5px 0 2px;font-size:12.5px}
+.fare-opt .pr{color:var(--muted);font-size:11.5px}
+
+/* ---------- BOOKINGS LIST ---------- */
+.bk{display:flex;align-items:center;gap:15px;padding:16px 18px;border-radius:16px;margin-bottom:12px;
+  transition:.18s}
+.bk:hover{border-color:rgba(255,255,255,.22)}
+.bk .info{flex:1;min-width:0}
+.bk .t1{font-weight:800;font-size:14px;margin-bottom:4px}
+.bk .t2{font-size:12px;color:var(--muted);line-height:1.55;overflow:hidden;text-overflow:ellipsis}
+.bk .t3{font-size:11.5px;color:#7d7299;margin-top:5px}
+@media(max-width:640px){.bk{flex-wrap:wrap}}
+
+/* ---------- SAFETY / MAP (Module B) ---------- */
+.map-shell{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--stroke);
+  background:linear-gradient(160deg,#0f0a24,#1a1038);height:430px}
+.map-svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:16px;bottom:16px;padding:12px 14px;border-radius:14px;font-size:11.5px;
+  background:rgba(9,4,20,.82);border:1px solid var(--stroke);backdrop-filter:blur(10px);display:grid;gap:7px}
+.legend .lg{display:flex;align-items:center;gap:8px}
+.legend .dot{width:11px;height:11px;border-radius:50%}
+.map-tools{position:absolute;right:14px;top:14px;display:grid;gap:7px}
+.map-tools button{width:36px;height:36px;border-radius:11px;background:rgba(9,4,20,.85);
+  border:1px solid var(--stroke);color:var(--text);display:grid;place-items:center;font-size:15px}
+.risk-badge{position:absolute;left:16px;top:16px;padding:11px 15px;border-radius:14px;
+  background:rgba(9,4,20,.85);border:1px solid var(--stroke);backdrop-filter:blur(10px)}
+.risk-badge .lv{font-size:19px;font-weight:800;letter-spacing:-.4px}
+.risk-badge .lb{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:800}
+.route-row{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;margin-bottom:10px;
+  border:1px solid var(--stroke);background:rgba(255,255,255,.04);transition:.16s;cursor:pointer}
+.route-row:hover{border-color:rgba(255,255,255,.24)}
+.route-row.on{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.09)}
+.route-row .rk{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;
+  background:rgba(255,255,255,.08);flex:none}
+.bars{display:grid;gap:12px}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--muted)}
+.bar-row .lab b{color:var(--text)}
+.track{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px;transition:width .6s cubic-bezier(.3,1.2,.4,1)}
+.tip{display:flex;gap:11px;padding:13px 14px;border-radius:13px;background:rgba(255,138,61,.1);
+  border:1px solid rgba(255,138,61,.3);font-size:12.5px;line-height:1.55;margin-bottom:10px}
+.tip .e{font-size:17px;flex:none}
+
+/* ---------- PROFILE ---------- */
+.profile-head{display:flex;gap:20px;align-items:center;padding:24px;border-radius:20px;margin-bottom:18px;
+  background:linear-gradient(120deg,rgba(255,77,141,.2),rgba(139,92,246,.16))}
+@media(max-width:600px){.profile-head{flex-direction:column;text-align:center}}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kv > div{background:rgba(0,0,0,.22);border-radius:13px;padding:13px 15px}
+.kv .k{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800}
+.kv .v{font-size:14px;font-weight:700;margin-top:5px}
+.toggle{width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;
+  transition:.2s;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;transition:.22s}
+.toggle.on{background:linear-gradient(135deg,#34d399,#10b981)}
+.toggle.on::after{left:23px}
+
+/* ---------- TOAST / MODAL ---------- */
+#toasts{position:fixed;right:22px;bottom:22px;z-index:200;display:grid;gap:10px;max-width:340px}
+.toast{display:flex;gap:11px;padding:13px 15px;border-radius:14px;font-size:13px;font-weight:600;
+  background:rgba(23,14,45,.97);border:1px solid var(--stroke);box-shadow:0 20px 40px -18px #000;
+  animation:slideIn .3s ease both;line-height:1.45}
+.toast.ok{border-color:rgba(52,211,153,.5)}
+.toast.err{border-color:rgba(251,113,133,.5)}
+.toast .ti{flex:none;font-size:15px}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+
+.modal-bg{position:fixed;inset:0;z-index:150;background:rgba(5,2,12,.72);backdrop-filter:blur(7px);
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.on{display:flex}
+.modal{width:100%;max-width:470px;padding:26px;border-radius:20px;background:var(--card-solid);
+  border:1px solid var(--stroke);box-shadow:0 40px 90px -30px #000;animation:fadeUp .28s ease both;
+  max-height:88vh;overflow:auto}
+.modal h3{font-size:18px;font-weight:800;margin-bottom:6px;letter-spacing:-.3px}
+.modal .sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+.sos-modal{text-align:center}
+.sos-ring{width:120px;height:120px;border-radius:50%;margin:6px auto 18px;display:grid;place-items:center;
+  font-size:40px;background:radial-gradient(circle,rgba(255,59,107,.3),rgba(255,59,107,.05));
+  border:2px solid rgba(255,59,107,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,107,.5)}70%{box-shadow:0 0 0 26px rgba(255,59,107,0)}}
+
+/* skeleton */
+.sk{height:150px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));
+  background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+@media(max-width:820px){
+  #app.on{grid-template-columns:1fr;grid-template-rows:64px 1fr;grid-template-areas:"top" "main"}
+  .brand-slot{display:none}
+  .sidebar{
+    position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;min-height:0;
+    border-right:0;border-top:1px solid var(--stroke);
+    flex-direction:row;align-items:stretch;overflow-x:auto;overflow-y:hidden;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));gap:4px;
+    background:rgba(11,5,24,.97);backdrop-filter:blur(16px);z-index:40;
+  }
+  .sidebar::-webkit-scrollbar{height:0}
+  .nav-btn{flex:0 0 auto;width:auto;flex-direction:column;gap:4px;font-size:10px;font-weight:700;
+    padding:7px 10px;min-width:66px;align-items:center;line-height:1.15;white-space:nowrap}
+  .nav-btn.active::before{display:none}
+  .nav-btn svg{width:19px;height:19px}
+  .nav-section,.nav-badge{display:none}
+  .sos-btn{margin:0;flex:0 0 auto;min-width:74px;font-size:10.5px;padding:7px 9px;flex-direction:column;gap:3px}
+  .main{padding:18px 14px 110px}
+  .topbar{padding:0 12px;height:64px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .stat .v{font-size:22px}
+  .stat .v small{display:block;margin-top:3px}
+  .driver-grid{grid-template-columns:1fr}
+  .toolbar>*{min-width:0!important;max-width:none!important;width:100%!important}
+  .map-shell{height:340px}
+  .page-head h2{font-size:23px}
+}
+@media(max-width:420px){
+  .nav-btn{min-width:60px;font-size:9.5px;padding:7px 8px}
+  .user-chip>div:nth-child(2){display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="bg-blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<!-- ============ LOGIN / SIGNUP ============ -->
+<section id="auth">
+  <div class="brand-hero">
+    <div class="logo">
+      <div class="logo-mark">🛡️</div>
+      <div class="logo-text">Safe<span>Her</span></div>
+    </div>
+    <h1>Travel with <em>women drivers</em>,<br/>not with doubt.</h1>
+    <p>Book verified female drivers in seconds and see how safe your route looks before you step out. Built by women, for women.</p>
+    <div class="pill-list">
+      <div class="pill">✅ <b>Verified</b> female drivers</div>
+      <div class="pill">📍 Live <b>safety-zone</b> map</div>
+      <div class="pill">🆘 One-tap <b>SOS</b></div>
+      <div class="pill">💰 Transparent fare</div>
+    </div>
+    <div class="row" style="gap:26px;color:#8b80a8;font-size:12.5px">
+      <div><b style="color:#fff;font-size:19px;display:block">1,200+</b> verified drivers</div>
+      <div><b style="color:#fff;font-size:19px;display:block">18k+</b> safe rides</div>
+      <div><b style="color:#fff;font-size:19px;display:block">4.9★</b> avg rating</div>
+    </div>
+  </div>
+
+  <div class="auth-card glass">
+    <div class="tabs">
+      <button id="tabLogin" class="active" onclick="Auth.tab('login')">Log in</button>
+      <button id="tabSignup" onclick="Auth.tab('signup')">Sign up</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="formLogin" onsubmit="Auth.login(event)">
+      <div class="field">
+        <label for="liEmail">Email</label>
+        <input class="input" id="liEmail" type="email" placeholder="you@example.com" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="liPass">Password</label>
+        <input class="input" id="liPass" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <div class="err" id="liErr"></div>
+      <button class="btn btn-primary btn-block" type="submit" style="margin-top:6px">Log in →</button>
+      <div class="demo-hint">
+        <b>Demo login:</b> priya@example.com / 123456<br/>
+        Or just click <a href="#" onclick="Auth.demo(event)" style="color:#ffb3cd;font-weight:700">Continue as demo user</a>
+      </div>
+    </form>
+
+    <!-- SIGNUP -->
+    <form id="formSignup" style="display:none" onsubmit="Auth.signup(event)">
+      <div class="field">
+        <label for="suName">Full name</label>
+        <input class="input" id="suName" placeholder="Priya Sharma" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="suEmail">Email</label>
+        <input class="input" id="suEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="suPhone">Phone</label>
+        <input class="input" id="suPhone" placeholder="+91 90000 00000" inputmode="tel" />
+      </div>
+      <div class="field">
+        <label for="suPass">Password</label>
+        <input class="input" id="suPass" type="password" placeholder="Min 6 characters" autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label for="suRole">I am a</label>
+        <select class="input" id="suRole" onchange="Auth.roleHint()">
+          <option value="rider">Rider — I want to book rides</option>
+          <option value="driver">Driver — I want to offer rides</option>
+        </select>
+      </div>
+      <div class="err" id="suErr"></div>
+      <button class="btn btn-primary btn-block" type="submit">Create account →</button>
+      <div class="help" style="margin-top:12px;text-align:center">By continuing you agree to our safety guidelines.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <div class="brand-slot">
+    <div class="logo" style="margin:0">
+      <div class="logo-mark" style="width:38px;height:38px;border-radius:12px;font-size:18px">🛡️</div>
+      <div class="logo-text" style="font-size:17px">Safe<span>Her</span></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="row" style="gap:14px">
+      <div id="pageCrumb" style="font-size:13px;color:var(--muted);font-weight:600">Dashboard</div>
+    </div>
+    <div class="row" style="gap:10px">
+      <button class="btn btn-ghost btn-sm" onclick="App.go('bookings')">
+        <span id="miniCount">0</span> active
+      </button>
+      <div class="user-chip">
+        <div class="avatar" id="topAvatar">PS</div>
+        <div style="line-height:1.25">
+          <div style="font-size:12.5px;font-weight:800" id="topName">Priya</div>
+          <div style="font-size:10.5px;color:var(--muted)" id="topRole">Rider</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" title="Log out" onclick="Auth.logout()" style="margin-left:4px">⏻</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="nav-section">Module A</div>
+    <button class="nav-btn active" data-page="dashboard" onclick="App.go('dashboard')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg> Dashboard
+    </button>
+    <button class="nav-btn" data-page="drivers" onclick="App.go('drivers')">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 5.5a3 3 0 0 1 0 5.8"/><path d="M18.5 20c0-2.4-.6-4-1.8-5"/></svg> Find a driver
+      <span class="nav-badge" id="badgeDrivers">8</span>
+    </button>
+    <button class="nav-btn" data-page="booking" onclick="App.go('booking')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg> Book a ride
+    </button>
+    <button class="nav-btn" data-page="bookings" onclick="App.go('bookings')">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> My bookings
+      <span class="nav-badge" id="badgeBookings" style="display:none">0</span>
+    </button>
+
+    <div class="nav-section">Module B · preview</div>
+    <button class="nav-btn" data-page="safety" onclick="App.go('safety')">
+      <svg viewBox="0 0 24 24"><path d="M12 2.5 4 6v6c0 5 3.4 8.6 8 9.5 4.6-.9 8-4.5 8-9.5V6z"/><path d="m8.6 12 2.2 2.2 4.4-4.4"/></svg> Safety map
+    </button>
+    <button class="nav-btn" data-page="routes" onclick="App.go('routes')">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.4 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8h5.6"/></svg> Route & risk
+    </button>
+
+    <div class="nav-section">Account</div>
+    <button class="nav-btn" data-page="profile" onclick="App.go('profile')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2"/></svg> Profile
+    </button>
+    <button class="nav-btn" data-page="driver-apply" onclick="App.go('driver-apply')">
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Become a driver
+    </button>
+    <button class="sos-btn" onclick="SOS.open()">🆘 SOS Emergency</button>
+  </aside>
+
+  <main class="main">
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="page on" id="page-dashboard">
+      <div class="page-head">
+        <h2>Hi <span id="greetName">there</span> 👋</h2>
+        <p>Here's your safety snapshot for today.</p>
+      </div>
+
+      <div class="hero">
+        <h3>Where are you headed today?</h3>
+        <p>Pick a verified female driver near you. Live availability updates every few seconds.</p>
+        <div class="row wrap">
+          <button class="btn btn-primary" onclick="App.go('drivers')">Find a driver →</button>
+          <button class="btn btn-ghost" onclick="App.go('safety')">Check route safety</button>
+        </div>
+      </div>
+
+      <div class="stats" id="dashStats"></div>
+
+      <div class="two-col">
+        <div class="glass card-pad">
+          <div class="spread" style="margin-bottom:16px">
+            <div>
+              <div class="card-title">Drivers available near you</div>
+              <div class="card-sub" style="margin:0">Sorted by rating</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="App.go('drivers')">View all</button>
+          </div>
+          <div class="driver-grid" id="dashDrivers"></div>
+        </div>
+
+        <div style="display:grid;gap:16px">
+          <div class="glass card-pad">
+            <div class="card-title">Safety tips</div>
+            <div class="card-sub">Small habits, big difference</div>
+            <div class="tip"><span class="e">📱</span><div>Share your live trip link with one trusted contact before you start.</div></div>
+            <div class="tip"><span class="e">🔢</span><div>Verify the vehicle number and driver photo before getting in.</div></div>
+            <div class="tip"><span class="e">🧭</span><div>Prefer routes marked <b>Lower risk</b> — they may be a few minutes longer.</div></div>
+          </div>
+          <div class="glass card-pad">
+            <div class="card-title" style="margin-bottom:14px">Your activity</div>
+            <div class="bars" id="dashBars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DRIVERS ================= -->
+    <section class="page" id="page-drivers">
+      <div class="page-head">
+        <h2>Find a female driver</h2>
+        <p>Filter by language, vehicle, rating and availability. All drivers are ID-verified.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="input" id="searchInput" placeholder="Search by name, area or vehicle…" oninput="Drivers.render()" />
+        </div>
+        <select class="input" id="fVehicle" style="max-width:170px" onchange="Drivers.render()">
+          <option value="">All vehicles</option>
+          <option value="Car">Car</option>
+          <option value="Scooter">Scooter</option>
+          <option value="Auto">Auto</option>
+          <option value="Cab">Cab</option>
+        </select>
+        <select class="input" id="fRating" style="max-width:160px" onchange="Drivers.render()">
+          <option value="">Any rating</option>
+          <option value="4.8">4.8★ &amp; up</option>
+          <option value="4.6">4.6★ &amp; up</option>
+          <option value="4.5">4.5★ &amp; up</option>
+        </select>
+        <select class="input" id="fSort" style="max-width:180px" onchange="Drivers.render()">
+          <option value="rating">Sort: Top rated</option>
+          <option value="price">Sort: Lowest fare</option>
+          <option value="rides">Sort: Most rides</option>
+          <option value="eta">Sort: Nearest</option>
+        </select>
+      </div>
+
+      <div class="chips-row" id="langChips"></div>
+      <div class="row spread" style="margin-bottom:14px">
+        <div style="font-size:13px;color:var(--muted)"><b id="drvCount">0</b> drivers found</div>
+        <button class="btn btn-ghost btn-sm" onclick="Drivers.reset()">Reset filters</button>
+      </div>
+
+      <div class="driver-grid" id="driverGrid"></div>
+    </section>
+
+    <!-- ================= BOOKING FORM ================= -->
+    <section class="page" id="page-booking">
+      <div class="page-head">
+        <h2>Book a ride</h2>
+        <p>Confirm your trip details. You can change everything before confirming.</p>
+      </div>
+      <div id="noDriverNotice" class="tip" style="display:none;align-items:center">
+        <span class="e">👩‍✈️</span>
+        <div style="flex:1">No driver selected yet. Pick one to see fares and confirm your ride.</div>
+        <button class="btn btn-primary btn-sm" onclick="App.go('drivers')">Choose driver</button>
+      </div>
+      <div class="two-col">
+        <div class="glass card-pad">
+          <div class="card-title">Trip details</div>
+          <div class="card-sub">Pickup and drop locations</div>
+          <form id="formBooking" onsubmit="Booking.submit(event)">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="bPickup">Pickup location</label>
+                <input class="input" id="bPickup" placeholder="e.g. MG Road Metro Station" />
+              </div>
+              <div class="field full">
+                <label for="bDrop">Drop location</label>
+                <input class="input" id="bDrop" placeholder="e.g. Whitefield Tech Park" />
+              </div>
+              <div class="field">
+                <label for="bDate">Date</label>
+                <input class="input" id="bDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="bTime">Time</label>
+                <input class="input" id="bTime" type="time" />
+              </div>
+              <div class="field">
+                <label for="bSeats">Passengers</label>
+                <select class="input" id="bSeats" onchange="Booking.summary()">
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bPay">Payment</label>
+                <select class="input" id="bPay" onchange="Booking.summary()">
+                  <option>Cash</option><option>UPI</option><option>Card</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="bNotes">Notes for driver (optional)</label>
+                <input class="input" id="bNotes" placeholder="e.g. Please wait at gate 2" />
+              </div>
+            </div>
+
+            <label style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase">
+              Ride type
+            </label>
+            <div class="fare-grid" style="margin-top:8px" id="fareGrid"></div>
+
+            <div class="err" id="bkErr" style="margin-top:12px"></div>
+            <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">Confirm booking →</button>
+          </form>
+        </div>
+
+        <div style="display:grid;gap:16px;position:sticky;top:88px">
+          <div class="glass card-pad">
+            <div class="card-title">Booking summary</div>
+            <div class="card-sub" id="sumDriver">No driver selected</div>
+            <div class="row" style="gap:12px;margin-bottom:16px">
+              <div class="avatar lg purple" id="sumAvatar">?</div>
+              <div>
+                <div style="font-weight:800" id="sumName">Select a driver</div>
+                <div style="font-size:12px;color:var(--muted)" id="sumMeta">Go to "Find a driver"</div>
+              </div>
+            </div>
+            <div class="summary" id="sumRows"></div>
+            <button class="btn btn-ghost btn-block" style="margin-top:16px" onclick="App.go('drivers')">Change driver</button>
+          </div>
+          <div class="glass card-pad">
+            <div class="card-title" style="margin-bottom:12px">Safety features included</div>
+            <div class="bars">
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Live trip sharing link</div>
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Verified female driver</div>
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> In-app SOS button</div>
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Route risk preview</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKINGS LIST ================= -->
+    <section class="page" id="page-bookings">
+      <div class="page-head">
+        <h2>My bookings</h2>
+        <p>Track, cancel or repeat your rides.</p>
+      </div>
+      <div class="chips-row" id="bkFilters">
+        <button class="chip-btn on" data-f="all" onclick="Bookings.filter('all',this)">All</button>
+        <button class="chip-btn" data-f="confirmed" onclick="Bookings.filter('confirmed',this)">Confirmed</button>
+        <button class="chip-btn" data-f="completed" onclick="Bookings.filter('completed',this)">Completed</button>
+        <button class="chip-btn" data-f="cancelled" onclick="Bookings.filter('cancelled',this)">Cancelled</button>
+      </div>
+      <div id="bkList"></div>
+    </section>
+
+    <!-- ================= SAFETY MAP (Module B preview) ================= -->
+    <section class="page" id="page-safety">
+      <div class="page-head">
+        <h2>Safety map</h2>
+        <p>Estimated risk patterns from historical reported incidents — <b>not</b> a guarantee of safety.</p>
+      </div>
+      <div class="two-col">
+        <div class="glass" style="padding:10px">
+          <div class="map-shell">
+            <svg class="map-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="hg"><stop offset="0%" stop-color="#ff3b6b" stop-opacity=".85"/>
+                  <stop offset="55%" stop-color="#ff8a3d" stop-opacity=".35"/>
+                  <stop offset="100%" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+                <radialGradient id="hg2"><stop offset="0%" stop-color="#fbbf24" stop-opacity=".75"/>
+                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+                <radialGradient id="hg3"><stop offset="0%" stop-color="#34d399" stop-opacity=".6"/>
+                  <stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+              </defs>
+              <!-- roads -->
+              <g stroke="rgba(255,255,255,.1)" stroke-width="7" fill="none">
+                <path d="M0 130 H600"/><path d="M0 265 H600"/><path d="M150 0 V420"/>
+                <path d="M395 0 V420"/><path d="M0 350 L600 200"/>
+              </g>
+              <g stroke="rgba(255,255,255,.05)" stroke-width="3" fill="none">
+                <path d="M60 0 V420"/><path d="M270 0 V420"/><path d="M510 0 V420"/>
+                <path d="M0 60 H600"/><path d="M0 200 H600"/><path d="M0 330 H600"/>
+              </g>
+              <!-- heat blobs -->
+              <circle cx="160" cy="150" r="120" fill="url(#hg)"/>
+              <circle cx="430" cy="290" r="110" fill="url(#hg)"/>
+              <circle cx="330" cy="110" r="80" fill="url(#hg2)"/>
+              <circle cx="70" cy="320" r="90" fill="url(#hg3)"/>
+              <!-- active route -->
+              <path d="M70 360 C160 300 200 210 300 190 S430 150 540 90" stroke="#22d3ee"
+                stroke-width="4.5" fill="none" stroke-dasharray="10 7" stroke-linecap="round">
+                <animate attributeName="stroke-dashoffset" from="68" to="0" dur="1.4s" repeatCount="indefinite"/>
+              </path>
+              <circle cx="70" cy="360" r="8" fill="#22d3ee"/><circle cx="540" cy="90" r="8" fill="#ff4d8d"/>
+              <text x="86" y="382" fill="#9be8f7" font-size="11" font-weight="700">You</text>
+              <text x="498" y="76" fill="#ffb3cd" font-size="11" font-weight="700">Drop</text>
+              <!-- incident dots -->
+              <g id="dots"></g>
+            </svg>
+
+            <div class="risk-badge">
+              <div class="lb">Route risk</div>
+              <div class="lv" id="mapRisk">Moderate</div>
+              <div style="font-size:10.5px;color:var(--muted);margin-top:2px">Confidence: medium</div>
+            </div>
+
+            <div class="map-tools">
+              <button title="Zoom in" onclick="toast('Map zoom (demo)','info')">＋</button>
+              <button title="Zoom out" onclick="toast('Map zoom (demo)','info')">－</button>
+              <button title="Recentre" onclick="toast('Recentred on your location','ok')">◎</button>
+            </div>
+
+            <div class="legend">
+              <div class="lg"><span class="dot" style="background:#ff3b6b"></span> High incident density</div>
+              <div class="lg"><span class="dot" style="background:#fbbf24"></span> Moderate</div>
+              <div class="lg"><span class="dot" style="background:#34d399"></span> Lower</div>
+              <div class="lg"><span class="dot" style="background:#22d3ee"></span> Recommended route</div>
+            </div>
+          </div>
+          <div style="padding:12px 14px 6px;font-size:11.5px;color:#8b80a8;line-height:1.6">
+            Heat map is a visualisation of <b>reported</b> incidents in the demo dataset. Module B will replace
+            this with real KDE / DBSCAN output and a data-coverage note.
+          </div>
+        </div>
+
+        <div style="display:grid;gap:16px">
+          <div class="glass card-pad">
+            <div class="card-title">Risk breakdown</div>
+            <div class="card-sub">Estimated for this route &amp; time</div>
+            <div class="bars" id="riskBars"></div>
+          </div>
+          <div class="glass card-pad">
+            <div class="card-title" style="margin-bottom:12px">Time-of-day insight</div>
+            <div class="bars">
+              <div class="bar-row"><div class="lab"><span>Morning (6–12)</span><b>Low</b></div>
+                <div class="track"><i style="width:28%;background:linear-gradient(90deg,#34d399,#22d3ee)"></i></div></div>
+              <div class="bar-row"><div class="lab"><span>Afternoon (12–18)</span><b>Low</b></div>
+                <div class="track"><i style="width:35%;background:linear-gradient(90deg,#34d399,#22d3ee)"></i></div></div>
+              <div class="bar-row"><div class="lab"><span>Evening (18–22)</span><b>Moderate</b></div>
+                <div class="track"><i style="width:62%;background:linear-gradient(90deg,#fbbf24,#ff8a3d)"></i></div></div>
+              <div class="bar-row"><div class="lab"><span>Night (22–6)</span><b>Elevated</b></div>
+                <div class="track"><i style="width:88%;background:linear-gradient(90deg,#ff8a3d,#ff3b6b)"></i></div></div>
+            </div>
+            <div class="help" style="margin-top:14px">Patterns are estimates from reported data, with uncertainty. No place is labelled "guaranteed safe/unsafe".</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROUTES (Module B preview) ================= -->
+    <section class="page" id="page-routes">
+      <div class="page-head">
+        <h2>Route &amp; risk</h2>
+        <p>Compare alternatives by time, distance and estimated risk.</p>
+      </div>
+      <div class="glass card-pad" style="margin-bottom:18px">
+        <div class="row wrap" style="gap:14px;align-items:flex-end">
+          <div class="field" style="flex:1;min-width:200px;margin:0">
+            <label>From</label><input class="input" id="rFrom" value="MG Road, Bengaluru" />
+          </div>
+          <div class="field" style="flex:1;min-width:200px;margin:0">
+            <label>To</label><input class="input" id="rTo" value="Whitefield, Bengaluru" />
+          </div>
+          <div class="field" style="min-width:140px;margin:0">
+            <label>Travel time</label>
+            <select class="input" id="rTime"><option>Now (21:30)</option><option>Tomorrow 08:00</option><option>Custom…</option></select>
+          </div>
+          <button class="btn btn-primary" onclick="Routes.calc()">Compare routes</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="glass card-pad">
+          <div class="card-title">Alternatives</div>
+          <div class="card-sub">Balanced = recommended for this time</div>
+          <div id="routeList"></div>
+        </div>
+        <div class="glass card-pad">
+          <div class="card-title">Why this recommendation?</div>
+          <div class="card-sub">Explainable, not a black box</div>
+          <div class="tip"><span class="e">🌙</span><div>Night travel increases estimated risk on unlit stretches near the outer ring road.</div></div>
+          <div class="tip"><span class="e">🛣️</span><div>The balanced route uses main arterials with higher footfall and better lighting.</div></div>
+          <div class="tip"><span class="e">⏱️</span><div>You trade about 6 extra minutes for a lower estimated risk band.</div></div>
+          <div class="help" style="margin-top:12px">Final numbers come from Module B's routing engine (OSMnx + NetworkX). This screen already accepts the API shape in <code>docs/api-contract.md</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="page" id="page-profile">
+      <div class="page-head"><h2>My profile</h2><p>Keep your details current so drivers can reach you.</p></div>
+      <div class="profile-head">
+        <div class="avatar lg" id="pfAvatar">PS</div>
+        <div style="flex:1">
+          <h3 style="font-size:20px" id="pfName">Priya Sharma</h3>
+          <div class="row wrap" style="margin-top:8px">
+            <span class="chip green">✅ Verified account</span>
+            <span class="chip teal">⭐ 4.9 rider rating</span>
+            <span class="chip pink" id="pfRoleChip">Rider</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost" onclick="toast('Photo upload (demo)','info')">Change photo</button>
+      </div>
+      <div class="two-col">
+        <div class="glass card-pad">
+          <div class="card-title">Personal details</div>
+          <div class="card-sub">Saved to your account</div>
+          <form onsubmit="Profile.save(event)">
+            <div class="form-grid">
+              <div class="field"><label>Full name</label><input class="input" id="pfInName" /></div>
+              <div class="field"><label>Email</label><input class="input" id="pfInEmail" type="email" /></div>
+              <div class="field"><label>Phone</label><input class="input" id="pfInPhone" /></div>
+              <div class="field"><label>City</label><input class="input" id="pfInCity" /></div>
+              <div class="field full"><label>Emergency contact</label><input class="input" id="pfInEc" placeholder="Name & phone" /></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Save changes</button>
+          </form>
+        </div>
+        <div class="glass card-pad">
+          <div class="card-title">Safety &amp; privacy</div>
+          <div class="card-sub">You control what is shared</div>
+          <div class="spread" style="padding:12px 0;border-bottom:1px solid var(--stroke)">
+            <div><div style="font-weight:700;font-size:13.5px">Share live trip with contacts</div>
+              <div class="help">Sends a link when a ride starts</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="spread" style="padding:12px 0;border-bottom:1px solid var(--stroke)">
+            <div><div style="font-weight:700;font-size:13.5px">Show my first name to drivers</div>
+              <div class="help">Otherwise shows "Rider"</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="spread" style="padding:12px 0">
+            <div><div style="font-weight:700;font-size:13.5px">Ride reminders</div>
+              <div class="help">SMS 30 min before pickup</div></div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <button class="btn btn-danger btn-block" style="margin-top:16px" onclick="Auth.logout()">Log out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BECOME A DRIVER ================= -->
+    <section class="page" id="page-driver-apply">
+      <div class="page-head"><h2>Become a driver</h2><p>Join 1,200+ women earning on their own schedule.</p></div>
+      <div class="two-col">
+        <div class="glass card-pad">
+          <div class="card-title">Driver application</div>
+          <div class="card-sub">Takes about 3 minutes</div>
+          <form onsubmit="DriverApply.submit(event)">
+            <div class="form-grid">
+              <div class="field"><label>Full name</label><input class="input" id="daName" placeholder="Your name" /></div>
+              <div class="field"><label>Phone</label><input class="input" id="daPhone" placeholder="+91…" /></div>
+              <div class="field"><label>Vehicle type</label>
+                <select class="input" id="daVeh"><option>Car</option><option>Scooter</option><option>Auto</option><option>Cab</option></select></div>
+              <div class="field"><label>Vehicle number</label><input class="input" id="daVno" placeholder="KA 01 AB 1234" /></div>
+              <div class="field"><label>Base area</label><input class="input" id="daArea" placeholder="Indiranagar" /></div>
+              <div class="field"><label>Experience (years)</label><input class="input" id="daExp" type="number" min="0" max="40" placeholder="3" /></div>
+              <div class="field full"><label>Languages you speak</label><input class="input" id="daLang" placeholder="Kannada, Hindi, English" /></div>
+              <div class="field full"><label>Fare per km (₹)</label><input class="input" id="daFare" type="number" value="18" /></div>
+            </div>
+            <div class="err" id="daErr"></div>
+            <button class="btn btn-primary btn-block" type="submit">Submit application</button>
+          </form>
+        </div>
+        <div class="glass card-pad">
+          <div class="card-title">Why drive with SafeHer</div>
+          <div class="card-sub">Built around your safety</div>
+          <div class="tip"><span class="e">💸</span><div><b>Keep 88%</b> of every fare. Weekly payouts, no hidden deductions.</div></div>
+          <div class="tip"><span class="e">🕒</span><div><b>Go online/offline</b> whenever you want — full control of your hours.</div></div>
+          <div class="tip"><span class="e">🛡️</span><div><b>Rider verification</b> and 24×7 SOS support on every trip.</div></div>
+          <div class="tip"><span class="e">🎓</span><div><b>Free training</b> on route planning and self-defence basics.</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toasts"></div>
+
+<!-- SOS modal -->
+<div class="modal-bg" id="sosModal">
+  <div class="modal sos-modal">
+    <div class="sos-ring">🆘</div>
+    <h3>Emergency assistance</h3>
+    <div class="sub">Your live location will be sent to your emergency contacts and the local helpline.</div>
+    <div class="summary" style="text-align:left;margin-bottom:18px">
+      <div class="r"><span>Women Helpline</span><b>1091</b></div>
+      <div class="r"><span>Police</span><b>112</b></div>
+      <div class="r"><span>Shared with</span><b id="ecName">Not set</b></div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="SOS.trigger()">Send alert now</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="SOS.close()">Cancel</button>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   SafeHer frontend — Member 1
+   Structure:
+     API      -> the ONLY place that talks to the backend (swap MOCK -> real)
+     Store    -> local demo persistence (localStorage)
+     Auth     -> login / signup / logout
+     App      -> router (sidebar navigation)
+     Drivers  -> search, filter, sort, cards
+     Booking  -> booking form + summary + conflict check
+     Bookings -> booking list + status changes
+     Routes   -> Module B route compare (mock)
+     Profile / DriverApply / SOS / toast
+   ========================================================================== */
+
+/* ---------- 1. API LAYER -------------------------------------------------
+   Change USE_MOCK to false and set API_BASE to your FastAPI URL to go live.
+   Every function returns a Promise, exactly like fetch() would.
+------------------------------------------------------------------------- */
+const API = (() => {
+  const USE_MOCK = true;
+  const API_BASE = "http://127.0.0.1:8000";  // Member 2's FastAPI server
+
+  const delay = (ms=280) => new Promise(r => setTimeout(r, ms));
+
+  async function call(path, {method="GET", body=null, token=null} = {}) {
+    const res = await fetch(API_BASE + path, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? {Authorization: "Bearer " + token} : {})
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || data.message || "Request failed");
+    return data;
+  }
+
+  /* ---- MOCK data (mirrors docs/api-contract.md) ---- */
+  const MOCK_DRIVERS = [
+    {id:1,name:"Ananya Rao",area:"Indiranagar",city:"Bengaluru",vehicle:"Car",vno:"KA 05 MJ 4821",
+     rating:4.9,rides:1240,farePerKm:18,etaMin:4,available:true,verified:true,experience:6,
+     langs:["Kannada","Hindi","English"],avatar:"AR",tone:"purple",bio:"Calm, punctual and knows the city's shortcuts."},
+    {id:2,name:"Meera Nair",area:"Koramangala",city:"Bengaluru",vehicle:"Scooter",vno:"KA 03 HS 9930",
+     rating:4.8,rides:860,farePerKm:12,etaMin:6,available:true,verified:true,experience:3,
+     langs:["Malayalam","English","Tamil"],avatar:"MN",tone:"teal",bio:"Quick short-distance rides, always with a spare helmet."},
+    {id:3,name:"Fatima Sheikh",area:"Whitefield",city:"Bengaluru",vehicle:"Cab",vno:"KA 51 CQ 2210",
+     rating:4.9,rides:2105,farePerKm:21,etaMin:9,available:true,verified:true,experience:8,
+     langs:["Urdu","Hindi","Kannada"],avatar:"FS",tone:"orange",bio:"Airport specialist. Very high repeat-rider rate."},
+    {id:4,name:"Divya Menon",area:"Jayanagar",city:"Bengaluru",vehicle:"Auto",vno:"KA 02 AD 7712",
+     rating:4.7,rides:640,farePerKm:15,etaMin:7,available:true,verified:true,experience:4,
+     langs:["Kannada","English"],avatar:"DM",tone:"green",bio:"Friendly, prefers main roads at night."},
+    {id:5,name:"Sneha Kulkarni",area:"HSR Layout",city:"Bengaluru",vehicle:"Car",vno:"KA 01 ZX 3344",
+     rating:4.6,rides:410,farePerKm:17,etaMin:5,available:true,verified:true,experience:2,
+     langs:["Marathi","Hindi","English"],avatar:"SK",tone:"pink",bio:"Music-on rides, non-smoker vehicle."},
+    {id:6,name:"Ritu Verma",area:"Hebbal",city:"Bengaluru",vehicle:"Scooter",vno:"KA 04 PT 1188",
+     rating:4.8,rides:980,farePerKm:13,etaMin:11,available:false,verified:true,experience:5,
+     langs:["Hindi","English"],avatar:"RV",tone:"purple",bio:"Currently offline — back around 7 PM."},
+    {id:7,name:"Kavya Iyer",area:"Marathahalli",city:"Bengaluru",vehicle:"Car",vno:"KA 53 LM 6621",
+     rating:4.9,rides:1560,farePerKm:19,etaMin:8,available:true,verified:true,experience:7,
+     langs:["Tamil","Kannada","English"],avatar:"KI",tone:"teal",bio:"Tech-park regular, familiar with all gates."},
+    {id:8,name:"Aarti Singh",area:"Rajajinagar",city:"Bengaluru",vehicle:"Auto",vno:"KA 41 BN 5590",
+     rating:4.5,rides:290,farePerKm:14,etaMin:14,available:false,verified:true,experience:1,
+     langs:["Hindi","Kannada"],avatar:"AS",tone:"orange",bio:"New on SafeHer, high on care."}
+  ];
+
+  return {
+    USE_MOCK, API_BASE,
+    async login(email, password){
+      if(USE_MOCK){
+        await delay();
+        if(!email || password.length < 6) throw new Error("Enter a valid email and a 6+ character password");
+        return {token:"demo-token-123", user: Store.ensureUser(email)};
+      }
+      return call("/api/auth/login", {method:"POST", body:{email,password}});
+    },
+    async signup(payload){
+      if(USE_MOCK){
+        await delay();
+        return {token:"demo-token-123", user: Store.createUser(payload)};
+      }
+      return call("/api/auth/register", {method:"POST", body:payload});
+    },
+    async getDrivers(){
+      if(USE_MOCK){ await delay(420); return MOCK_DRIVERS; }
+      return call("/api/drivers");
+    },
+    async createBooking(payload){
+      if(USE_MOCK){ await delay(500); return {id:"BK"+Math.floor(Math.random()*9000+1000), ...payload}; }
+      return call("/api/bookings", {method:"POST", body:payload, token:Store.token()});
+    },
+    async getBookings(){
+      if(USE_MOCK){ await delay(200); return Store.bookings(); }
+      return call("/api/bookings", {token:Store.token()});
+    },
+    async cancelBooking(id){
+      if(USE_MOCK){ await delay(250); return {ok:true}; }
+      return call(`/api/bookings/${id}/cancel`, {method:"POST", token:Store.token()});
+    },
+    /* Module B — Member 2 exposes these later */
+    async getRouteOptions(origin, dest, time){
+      if(USE_MOCK){
+        await delay(600);
+        return [
+          {id:"r1", label:"Fastest",  minutes:38, km:22.4, riskScore:0.68, risk:"Elevated",  note:"Outer ring road · less lighting"},
+          {id:"r2", label:"Balanced", minutes:44, km:24.1, riskScore:0.34, risk:"Moderate",  note:"Main arterials · high footfall", recommended:true},
+          {id:"r3", label:"Safest",   minutes:51, km:26.8, riskScore:0.21, risk:"Lower",     note:"Lit inner roads · police patrols"}
+        ];
+      }
+      return call("/api/risk/route", {method:"POST", body:{origin, dest, time}});
+    }
+  };
+})();
+
+/* ---------- 2. STORE (demo persistence) --------------------------------- */
+const Store = {
+  k:"safeher.v1",
+  _mem:null,                          // in-memory fallback when localStorage is blocked (sandboxed iframe)
+  _db(){
+    if(this._mem) return this._mem;
+    try{ return JSON.parse(localStorage.getItem(this.k)) || {} }
+    catch(e){ this._mem = {}; return this._mem }
+  },
+  _save(db){
+    if(this._mem){ this._mem = db; return; }
+    try{ localStorage.setItem(this.k, JSON.stringify(db)) }
+    catch(e){ this._mem = db; }
+  },
+  token(){ return (this._db().token) || null },
+  user(){ return this._db().user || null },
+  setSession(token,user){ const db=this._db(); db.token=token; db.user=user; this._save(db); },
+  clear(){ const db=this._db(); delete db.token; delete db.user; this._save(db); },
+  ensureUser(email){
+    const db=this._db();
+    if(db.user && db.user.email===email) return db.user;
+    const user={name:"Priya Sharma",email:email||"priya@example.com",phone:"+91 98450 11223",
+      city:"Bengaluru",role:"rider",ec:"Amma · +91 98450 99887"};
+    db.user=user; this._save(db); return user;
+  },
+  createUser(p){
+    const db=this._db();
+    db.user={name:p.name,email:p.email,phone:p.phone,city:p.city||"Bengaluru",
+      role:p.role||"rider",ec:p.ec||""};
+    this._save(db); return db.user;
+  },
+  updateUser(patch){ const db=this._db(); db.user={...(db.user||{}),...patch}; this._save(db); return db.user; },
+  bookings(){ return this._db().bookings || [] },
+  saveBooking(b){ const db=this._db(); db.bookings=[b,...(db.bookings||[])]; this._save(db); },
+  updateBooking(id,patch){
+    const db=this._db(); db.bookings=(db.bookings||[]).map(b=>b.id===id?{...b,...patch}:b); this._save(db);
+  },
+  selectedDriver(){ return this._db().selectedDriver || null },
+  selectDriver(d){ const db=this._db(); db.selectedDriver=d; this._save(db); }
+};
+
+/* ---------- 3. HELPERS -------------------------------------------------- */
+function toast(msg, type="info"){
+  const icons={ok:"✅",err:"⚠️",info:"ℹ️"};
+  const el=document.createElement("div");
+  el.className="toast "+(type==="ok"?"ok":type==="err"?"err":"");
+  el.innerHTML=`<span class="ti">${icons[type]||"ℹ️"}</span><span>${msg}</span>`;
+  document.getElementById("toasts").appendChild(el);
+  setTimeout(()=>{el.style.opacity="0";el.style.transform="translateX(28px)";
+    el.style.transition=".3s"; setTimeout(()=>el.remove(),320)},3600);
+}
+const initials = n => (n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- 4. AUTH ----------------------------------------------------- */
+const Auth = {
+  tab(which){
+    const login = which==="login";
+    $("#tabLogin").classList.toggle("active", login);
+    $("#tabSignup").classList.toggle("active", !login);
+    $("#formLogin").style.display = login ? "" : "none";
+    $("#formSignup").style.display = login ? "none" : "";
+  },
+  async login(e){
+    e.preventDefault();
+    const email=$("#liEmail").value.trim(), pass=$("#liPass").value;
+    $("#liErr").textContent="";
+    if(!email) { $("#liErr").textContent="Please enter your email."; $("#liEmail").classList.add("invalid"); return; }
+    if(pass.length<6){ $("#liErr").textContent="Password must be at least 6 characters."; $("#liPass").classList.add("invalid"); return; }
+    try{
+      const {token,user}=await API.login(email,pass);
+      Store.setSession(token,user); App.enter(); toast("Welcome back, "+user.name.split(" ")[0]+"!","ok");
+    }catch(err){ $("#liErr").textContent=err.message; }
+  },
+  async signup(e){
+    e.preventDefault();
+    const name=$("#suName").value.trim(), email=$("#suEmail").value.trim(),
+          phone=$("#suPhone").value.trim(), pass=$("#suPass").value, role=$("#suRole").value;
+    $("#suErr").textContent="";
+    if(!name)  { $("#suErr").textContent="Please enter your full name."; return; }
+    if(!/^\S+@\S+\.\S+$/.test(email)){ $("#suErr").textContent="Enter a valid email address."; return; }
+    if(!phone){ $("#suErr").textContent="Please enter your phone number."; return; }
+    if(pass.length<6){ $("#suErr").textContent="Password must be at least 6 characters."; return; }
+    try{
+      const {token,user}=await API.signup({name,email,phone,role});
+      Store.setSession(token,user); App.enter(); toast("Account created — welcome to SafeHer!","ok");
+    }catch(err){ $("#suErr").textContent=err.message; }
+  },
+  demo(e){ e.preventDefault();
+    Store.setSession("demo-token-123", Store.ensureUser("priya@example.com"));
+    App.enter(); toast("Logged in as demo user","ok");
+  },
+  logout(){ Store.clear(); location.reload(); },
+  roleHint(){}
+};
+
+/* ---------- 5. APP ROUTER ---------------------------------------------- */
+const App = {
+  pages:{dashboard:"Dashboard",drivers:"Find a driver",booking:"Book a ride",bookings:"My bookings",
+    safety:"Safety map",routes:"Route & risk",profile:"Profile","driver-apply":"Become a driver"},
+  go(page){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+    const el=document.getElementById("page-"+page);
+    if(el) el.classList.add("on");
+    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active", b.dataset.page===page));
+    $("#pageCrumb").textContent = this.pages[page] || "";
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(page==="booking") Booking.summary();
+    if(page==="bookings") Bookings.render();
+    if(page==="profile") Profile.fill();
+    if(page==="safety") Safety.init();
+    if(page==="routes") Routes.calc();
+  },
+  enter(){
+    const u=Store.user()||{};
+    $("#auth").style.display="none";
+    $("#app").classList.add("on");
+    $("#topName").textContent=(u.name||"Priya").split(" ")[0];
+    $("#topRole").textContent=(u.role==="driver")?"Driver":"Rider";
+    $("#topAvatar").textContent=initials(u.name);
+    $("#greetName").textContent=(u.name||"there").split(" ")[0];
+    Drivers.load(); Dashboard.render(); Booking.prepare();
+  }
+};
+
+/* ---------- 6. DRIVERS ------------------------------------------------- */
+const Drivers = {
+  all:[], langFilter:new Set(),
+  async load(){
+    $("#driverGrid").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+    try{
+      this.all = await API.getDrivers();
+      this.buildLangChips(); this.render(); Dashboard.render();
+      $("#badgeDrivers").textContent = this.all.filter(d=>d.available).length;
+    }catch(e){ toast("Could not load drivers","err"); }
+  },
+  buildLangChips(){
+    const langs=[...new Set(this.all.flatMap(d=>d.langs||[]))].sort();
+    $("#langChips").innerHTML = langs.map(l=>
+      `<button class="chip-btn" data-lang="${esc(l)}" onclick="Drivers.toggleLang('${esc(l)}',this)">${esc(l)}</button>`
+    ).join("");
+  },
+  toggleLang(l,btn){ btn.classList.toggle("on");
+    this.langFilter.has(l)?this.langFilter.delete(l):this.langFilter.add(l); this.render(); },
+  reset(){
+    this.langFilter.clear(); $("#searchInput").value="";
+    $("#fVehicle").value=""; $("#fRating").value=""; $("#fSort").value="rating";
+    document.querySelectorAll("#langChips .chip-btn").forEach(b=>b.classList.remove("on"));
+    this.render();
+  },
+  filtered(){
+    const q=($("#searchInput")?.value||"").toLowerCase().trim();
+    const veh=$("#fVehicle")?.value||"", minR=parseFloat($("#fRating")?.value||0)||0;
+    let list=this.all.filter(d=>{
+      const hit = !q || [d.name,d.area,d.vehicle,d.vno,...(d.langs||[])].join(" ").toLowerCase().includes(q);
+      const langOk = this.langFilter.size===0 || (d.langs||[]).some(l=>this.langFilter.has(l));
+      return hit && (!veh||d.vehicle===veh) && d.rating>=minR && langOk;
+    });
+    const sort=$("#fSort")?.value||"rating";
+    list.sort((a,b)=> sort==="price"?a.farePerKm-b.farePerKm
+      : sort==="rides"?b.rides-a.rides
+      : sort==="eta"?a.etaMin-b.etaMin
+      : b.rating-a.rating);
+    return list;
+  },
+  card(d){
+    const sel=Store.selectedDriver();
+    return `
+    <div class="driver-card glass">
+      <div class="dc-top">
+        <div class="avatar ${d.tone||'purple'}">${esc(d.avatar||initials(d.name))}</div>
+        <div style="flex:1;min-width:0">
+          <div class="dc-name">${esc(d.name)} <span class="verify" title="ID verified">✓</span></div>
+          <div class="dc-sub">${esc(d.area)} · ${esc(d.vehicle)} · ${d.experience}y exp</div>
+        </div>
+        <span class="chip ${d.available?'green':'amber'}">${d.available?'Available':'Offline'}</span>
+      </div>
+      <div class="dc-meta">
+        <div><span>Rating</span><b><span class="stars">★ ${d.rating}</span> <small class="muted">(${d.rides})</small></b></div>
+        <div><span>Arrives in</span><b>${d.available?d.etaMin+" min":"—"}</b></div>
+        <div><span>Fare</span><b>₹${d.farePerKm}/km</b></div>
+        <div><span>Vehicle no.</span><b style="font-size:11.5px">${esc(d.vno)}</b></div>
+      </div>
+      <div class="row wrap" style="gap:6px">${(d.langs||[]).map(l=>`<span class="chip">${esc(l)}</span>`).join("")}</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.55">${esc(d.bio||"")}</div>
+      <div class="dc-foot">
+        <div class="price">₹${d.farePerKm}<small>/km</small></div>
+        <div class="row" style="gap:7px">
+          <button class="btn btn-ghost btn-sm" onclick="Drivers.view(${d.id})">Profile</button>
+          <button class="btn btn-primary btn-sm" ${d.available?"":"disabled"}
+            onclick="Drivers.choose(${d.id})">
+            ${sel && sel.id===d.id ? "Selected ✓" : "Book"}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  },
+  render(){
+    const list=this.filtered();
+    $("#drvCount").textContent=list.length;
+    const sel=Store.selectedDriver();
+    $("#driverGrid").innerHTML = list.length ? list.map(d=>this.card(d)).join("")
+      : `<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div>
+         <div style="font-weight:800;color:#fff;margin-bottom:6px">No drivers match</div>
+         Try clearing a filter or widening your rating range.</div>`;
+  },
+  view(id){
+    const d=this.all.find(x=>x.id===id);
+    if(!d) return;
+    Modal.open(`
+      <div class="row" style="gap:14px;margin-bottom:18px">
+        <div class="avatar lg ${d.tone||'purple'}">${esc(d.avatar||initials(d.name))}</div>
+        <div>
+          <h3 style="margin:0">${esc(d.name)}</h3>
+          <div class="muted" style="font-size:12.5px;margin-top:4px">${esc(d.area)}, ${esc(d.city)}</div>
+          <div class="row wrap" style="margin-top:8px">
+            <span class="chip green">✓ Verified</span>
+            <span class="chip teal">★ ${d.rating}</span>
+            <span class="chip">${d.rides} rides</span>
+          </div>
+        </div>
+      </div>
+      <div class="kv" style="margin-bottom:16px">
+        <div><div class="k">Vehicle</div><div class="v">${esc(d.vehicle)}</div></div>
+        <div><div class="k">Number</div><div class="v">${esc(d.vno)}</div></div>
+        <div><div class="k">Experience</div><div class="v">${d.experience} years</div></div>
+        <div><div class="k">Fare</div><div class="v">₹${d.farePerKm}/km</div></div>
+      </div>
+      <div style="font-size:13px;line-height:1.65;color:#c9bfe4;margin-bottom:16px">${esc(d.bio||"")}</div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;margin-bottom:8px">Languages</div>
+      <div class="row wrap" style="gap:7px;margin-bottom:20px">${(d.langs||[]).map(l=>`<span class="chip pink">${esc(l)}</span>`).join("")}</div>
+      <button class="btn btn-primary btn-block" ${d.available?"":"disabled"}
+        onclick="Modal.close();Drivers.choose(${d.id})">
+        ${d.available?"Book this driver →":"Currently offline"}
+      </button>
+    `);
+  },
+  choose(id){
+    const d=this.all.find(x=>x.id===id); if(!d) return;
+    Store.selectDriver(d); this.render(); Booking.prepare(true);
+    toast(`${d.name} selected — complete your trip details`,"ok");
+    App.go("booking");
+  }
+};
+
+/* ---------- 7. BOOKING ------------------------------------------------- */
+const Booking = {
+  rideTypes:[
+    {id:"economy",ic:"🚗",nm:"Economy",mult:1.0},
+    {id:"comfort",ic:"🚙",nm:"Comfort",mult:1.35},
+    {id:"women+",ic:"💜",nm:"Women+",mult:1.2}
+  ],
+  ride:"economy",
+  prepare(animate){
+    const d=Store.selectedDriver();
+    $("#fareGrid").innerHTML=this.rideTypes.map(r=>{
+      const price=d?Math.round(48+r.mult*82):"—";
+      return `<div class="fare-opt ${this.ride===r.id?'on':''}" onclick="Booking.setRide('${r.id}')">
+        <div class="ic">${r.ic}</div><div class="nm">${r.nm}</div><div class="pr">${d?"₹"+price:"₹ —"}</div></div>`;
+    }).join("");
+    if(!$("#bDate").value) $("#bDate").value=new Date().toISOString().slice(0,10);
+    if(!$("#bTime").value) $("#bTime").value="21:30";
+    // live-update the summary as the user types
+    ["bPickup","bDrop","bDate","bTime"].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el && !el.dataset.bound){ el.dataset.bound="1"; el.addEventListener("input",()=>Booking.summary()); }
+    });
+    this.summary();
+  },
+  setRide(id){ this.ride=id; this.prepare(); },
+  summary(){
+    const d=Store.selectedDriver();
+    $("#sumAvatar").className="avatar lg "+(d?d.tone:"purple");
+    $("#sumAvatar").textContent=d?d.avatar:"?";
+    $("#sumName").textContent=d?d.name:"Select a driver";
+    $("#sumMeta").textContent=d?`${d.vehicle} · ${d.vno} · ★${d.rating}`:'Go to "Find a driver"';
+    $("#sumDriver").textContent=d?`${d.area} · arrives in ${d.etaMin} min`:"No driver selected";
+
+    const rt=this.rideTypes.find(r=>r.id===this.ride);
+    const km=22.4;
+    const base=d?Math.round(d.farePerKm*km*rt.mult):0;
+    const fee=d?Math.round(base*0.06):0;
+    const seats=parseInt($("#bSeats")?.value||1);
+    $("#sumRows").innerHTML=`
+      <div class="r"><span>Pickup</span><b>${esc($("#bPickup")?.value||"—")}</b></div>
+      <div class="r"><span>Drop</span><b>${esc($("#bDrop")?.value||"—")}</b></div>
+      <div class="r"><span>Date &amp; time</span><b>${esc($("#bDate")?.value||"—")} ${esc($("#bTime")?.value||"")}</b></div>
+      <div class="r"><span>Ride type</span><b>${rt.nm}</b></div>
+      <div class="r"><span>Distance (est.)</span><b>${km} km</b></div>
+      <div class="r"><span>Passengers</span><b>${seats}</b></div>
+      <div class="r"><span>Payment</span><b>${esc($("#bPay")?.value||"Cash")}</b></div>
+      <div class="hr" style="margin:12px 0"></div>
+      <div class="r"><span>Base fare</span><b>${d?"₹"+base:"—"}</b></div>
+      <div class="r"><span>Service fee (6%)</span><b>${d?"₹"+fee:"—"}</b></div>
+      <div class="r total"><span>Total</span><b>${d?"₹"+(base+fee):"—"}</b></div>`;
+    const notice=$("#noDriverNotice");
+    if(notice) notice.style.display = d ? "none" : "flex";
+  },
+  async submit(e){
+    e.preventDefault();
+    const d=Store.selectedDriver();
+    const pickup=$("#bPickup").value.trim(), drop=$("#bDrop").value.trim();
+    const date=$("#bDate").value, time=$("#bTime").value;
+    $("#bkErr").textContent="";
+    if(!d)  { $("#bkErr").textContent="Please select a driver first."; App.go("drivers"); return; }
+    if(!pickup){ $("#bkErr").textContent="Enter a pickup location."; $("#bPickup").classList.add("invalid"); return; }
+    $("#bPickup").classList.remove("invalid");
+    if(!drop)  { $("#bkErr").textContent="Enter a drop location."; $("#bDrop").classList.add("invalid"); return; }
+    $("#bDrop").classList.remove("invalid");
+    if(!date||!time){ $("#bkErr").textContent="Choose a date and time."; return; }
+    // client-side conflict check (server does the authoritative check too)
+    const clash = Store.bookings().some(b=>b.driverId===d.id && b.date===date && b.time===time && b.status==="confirmed");
+    if(clash){
+      $("#bkErr").textContent=`${d.name} already has a confirmed booking at ${time}. Please pick another time or driver.`;
+      toast("Booking conflict detected","err"); return;
+    }
+    const km=22.4, rt=this.rideTypes.find(r=>r.id===this.ride);
+    const base=Math.round(d.farePerKm*km*rt.mult), total=base+Math.round(base*0.06);
+    try{
+      const res=await API.createBooking({
+        driverId:d.id, driverName:d.name, pickup, drop, date, time,
+        rideType:rt.nm, seats:$("#bSeats").value, pay:$("#bPay").value,
+        notes:$("#bNotes").value.trim(), km, total, status:"confirmed"
+      });
+      Store.saveBooking({...res, driverId:d.id, driverName:d.name, driverTone:d.tone||"purple",
+        avatar:d.avatar||initials(d.name), status:"confirmed", createdAt:Date.now()});
+      toast(`Booking ${res.id} confirmed with ${d.name}`,"ok");
+      App.go("bookings");
+    }catch(err){ $("#bkErr").textContent=err.message; }
+  }
+};
+
+/* ---------- 8. BOOKINGS LIST ------------------------------------------- */
+const Bookings = {
+  filterBy:"all",
+  filter(f,btn){
+    this.filterBy=f;
+    document.querySelectorAll("#bkFilters .chip-btn").forEach(b=>b.classList.remove("on"));
+    btn.classList.add("on"); this.render();
+  },
+  render(){
+    const all=Store.bookings();
+    const list=this.filterBy==="all"?all:all.filter(b=>b.status===this.filterBy);
+    const active=all.filter(b=>b.status==="confirmed").length;
+    $("#badgeBookings").style.display=active?"":"none";
+    $("#badgeBookings").textContent=active;
+    $("#miniCount").textContent=active;
+
+    if(!list.length){
+      $("#bkList").innerHTML=`<div class="empty"><div class="big">🗓️</div>
+        <div style="font-weight:800;color:#fff;margin-bottom:6px">Nothing here yet</div>
+        Book a ride and it will appear in this list.
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="App.go('drivers')">Find a driver</button></div></div>`;
+      return;
+    }
+    $("#bkList").innerHTML=list.map(b=>{
+      const chip = b.status==="confirmed"?'<span class="chip green">Confirmed</span>'
+        : b.status==="completed"?'<span class="chip teal">Completed</span>'
+        : '<span class="chip red">Cancelled</span>';
+      return `<div class="bk glass">
+        <div class="avatar ${b.driverTone||'purple'}">${esc(b.avatar||initials(b.driverName))}</div>
+        <div class="info">
+          <div class="t1">${esc(b.pickup)} → ${esc(b.drop)}</div>
+          <div class="t2">${esc(b.driverName)} · ${esc(b.rideType||"Economy")} · ${esc(b.pay||"Cash")} · ₹${esc(b.total)}</div>
+          <div class="t3">#${esc(b.id)} · ${esc(b.date)} at ${esc(b.time)}</div>
+        </div>
+        ${chip}
+        <div class="row" style="gap:7px">
+          ${b.status==="confirmed"?`
+            <button class="btn btn-soft btn-sm" onclick="Bookings.complete('${esc(b.id)}')">Complete</button>
+            <button class="btn btn-danger btn-sm" onclick="Bookings.cancel('${esc(b.id)}')">Cancel</button>`
+          : `<button class="btn btn-ghost btn-sm" onclick="Bookings.repeat('${esc(b.id)}')">Book again</button>`}
+        </div>
+      </div>`;
+    }).join("");
+  },
+  cancel(id){ Store.updateBooking(id,{status:"cancelled"}); toast("Booking cancelled","info"); this.render(); },
+  complete(id){ Store.updateBooking(id,{status:"completed"}); toast("Ride marked complete. Thanks!","ok"); this.render(); },
+  repeat(id){
+    const b=Store.bookings().find(x=>x.id===id); if(!b) return;
+    const d=Drivers.all.find(x=>x.id===b.driverId);
+    if(d) Store.selectDriver(d);
+    Booking.prepare(); App.go("booking");
+  }
+};
+
+/* ---------- 9. ROUTES (Module B) --------------------------------------- */
+const Routes = {
+  async calc(){
+    const list=$("#routeList");
+    if(!list) return;
+    list.innerHTML='<div class="sk" style="height:70px"></div><div class="sk" style="height:70px"></div>';
+    try{
+      const opts=await API.getRouteOptions($("#rFrom").value,$("#rTo").value,$("#rTime").value);
+      list.innerHTML=opts.map((o,i)=>`
+        <div class="route-row ${o.recommended?'on':''}" onclick="Routes.pick('${o.id}')">
+          <div class="rk">${i+1}</div>
+          <div style="flex:1">
+            <div style="font-weight:800;font-size:13.5px">${esc(o.label)} ${o.recommended?'<span class="chip green" style="margin-left:6px">Recommended</span>':''}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px">${esc(o.note)}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800;font-size:13.5px">${o.minutes} min</div>
+            <div style="font-size:11px;color:var(--muted)">${o.km} km</div>
+          </div>
+          <span class="chip ${o.risk==="Lower"?"green":o.risk==="Moderate"?"amber":"red"}">${esc(o.risk)}</span>
+        </div>`).join("");
+      this.pick(opts.find(o=>o.recommended)?.id || opts[0].id);
+    }catch(e){ list.innerHTML='<div class="empty">Route service unavailable</div>'; }
+  },
+  pick(id){
+    document.querySelectorAll(".route-row").forEach(r=>r.classList.remove("on"));
+    toast("Route selected","ok");
+  }
+};
+
+/* ---------- 10. SAFETY MAP --------------------------------------------- */
+const Safety = {
+  bars:[
+    {k:"Lighting along route",v:72,tone:"linear-gradient(90deg,#fbbf24,#ff8a3d)"},
+    {k:"Footfall / activity",v:64,tone:"linear-gradient(90deg,#34d399,#22d3ee)"},
+    {k:"Incident density (5km)",v:48,tone:"linear-gradient(90deg,#ff8a3d,#ff3b6b)"},
+    {k:"Distance to police/help",v:81,tone:"linear-gradient(90deg,#34d399,#22d3ee)"},
+    {k:"Data coverage of area",v:57,tone:"linear-gradient(90deg,#a78bfa,#7c3aed)"}
+  ],
+  init(){
+    const host=$("#riskBars"); if(!host||host.dataset.done) return;
+    host.innerHTML=this.bars.map(b=>`
+      <div class="bar-row"><div class="lab"><span>${b.k}</span><b>${b.v}%</b></div>
+        <div class="track"><i style="width:0;background:${b.tone}"></i></div></div>`).join("");
+    host.dataset.done="1";
+    setTimeout(()=>{ host.querySelectorAll(".track i").forEach((el,i)=>{
+      el.style.width=this.bars[i].v+"%"; }); },120);
+    // scatter incident dots
+    const g=document.getElementById("dots");
+    if(g && !g.dataset.done){
+      let s="";
+      for(let i=0;i<46;i++){
+        const x=Math.round(Math.random()*600), y=Math.round(Math.random()*420);
+        const near = (Math.abs(x-160)+Math.abs(y-150)<150) || (Math.abs(x-430)+Math.abs(y-290)<140);
+        const r = near ? 2.1+Math.random()*2.2 : 1.3+Math.random()*1.2;
+        s+=`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${near?'#ff8098':'#9be8f7'}" opacity="${near?.85:.4}"/>`;
+      }
+      g.innerHTML=s; g.dataset.done="1";
+    }
+  }
+};
+
+/* ---------- 11. PROFILE / DRIVER APPLY / SOS / MODAL ------------------- */
+const Profile = {
+  fill(){
+    const u=Store.user()||{};
+    const f={pfInName:u.name,pfInEmail:u.email,pfInPhone:u.phone,pfInCity:u.city,pfInEc:u.ec};
+    Object.entries(f).forEach(([k,v])=>{ const el=document.getElementById(k); if(el) el.value=v||""; });
+    $("#pfName").textContent=u.name||"Priya Sharma";
+    $("#pfAvatar").textContent=initials(u.name);
+    $("#pfRoleChip").textContent=(u.role==="driver")?"Driver":"Rider";
+    $("#ecName").textContent=u.ec||"Not set";
+  },
+  save(e){
+    e.preventDefault();
+    Store.updateUser({
+      name:$("#pfInName").value.trim()||"Priya Sharma",
+      email:$("#pfInEmail").value.trim(), phone:$("#pfInPhone").value.trim(),
+      city:$("#pfInCity").value.trim(), ec:$("#pfInEc").value.trim()
+    });
+    App.enter(); this.fill(); toast("Profile updated","ok");
+  }
+};
+const DriverApply = {
+  submit(e){
+    e.preventDefault();
+    const n=$("#daName").value.trim(), ph=$("#daPhone").value.trim(), vn=$("#daVno").value.trim();
+    $("#daErr").textContent="";
+    if(!n){ $("#daErr").textContent="Enter your name."; return; }
+    if(!ph){ $("#daErr").textContent="Enter your phone number."; return; }
+    if(!vn){ $("#daErr").textContent="Enter your vehicle number."; return; }
+    toast("Application submitted — our team will verify within 48 hours","ok");
+    e.target.reset();
+  }
+};
+const SOS = {
+  open(){ Modal.open(document.getElementById("sosTemplate")?.innerHTML || ""); }, // not used
+  close(){ $("#sosModal").classList.remove("on"); },
+  trigger(){
+    const u=Store.user()||{};
+    toast(`SOS alert sent to ${u.ec||"your emergency contact"} and helpline 1091`,"err");
+    this.close();
+  }
+};
+// real SOS modal wiring (separate from generic Modal)
+SOS.open = function(){ $("#ecName").textContent=(Store.user()||{}).ec||"Not set"; $("#sosModal").classList.add("on"); };
+document.getElementById("sosModal").addEventListener("click",e=>{
+  if(e.target.id==="sosModal") SOS.close();
+});
+
+const Modal = {
+  open(html){
+    let m=document.getElementById("genericModal");
+    if(!m){
+      m=document.createElement("div");
+      m.id="genericModal"; m.className="modal-bg";
+      m.innerHTML='<div class="modal" id="genericModalBody"></div>';
+      document.body.appendChild(m);
+      m.addEventListener("click",e=>{ if(e.target.id==="genericModal") Modal.close(); });
+    }
+    document.getElementById("genericModalBody").innerHTML=html;
+    m.classList.add("on");
+  },
+  close(){ const m=document.getElementById("genericModal"); if(m) m.classList.remove("on"); }
+};
+
+/* ---------- 12. DASHBOARD ---------------------------------------------- */
+const Dashboard = {
+  render(){
+    const u=Store.user()||{}, bks=Store.bookings();
+    const active=bks.filter(b=>b.status==="confirmed").length;
+    const savedDrivers=Drivers.all.filter(d=>d.available).length;
+    $("#dashStats").innerHTML=[
+      {k:"Available drivers",v:savedDrivers,s:"near you right now",p:72},
+      {k:"Active bookings",v:active,s:active?"tap to manage":"none yet",p:active?55:8},
+      {k:"Your safety score",v:"92",s:"based on your routes",p:92},
+      {k:"Rides taken",v:bks.filter(b=>b.status==="completed").length+7,s:"all time",p:64}
+    ].map(s=>`<div class="stat glass"><div class="k">${s.k}</div>
+      <div class="v">${s.v} <small>${s.s}</small></div>
+      <div class="bar"><i style="width:${s.p}%"></i></div></div>`).join("");
+
+    const top=[...Drivers.all].filter(d=>d.available).sort((a,b)=>b.rating-a.rating).slice(0,2);
+    $("#dashDrivers").innerHTML = top.length ? top.map(d=>Drivers.card(d)).join("")
+      : '<div class="empty" style="grid-column:1/-1">Loading drivers…</div>';
+
+    $("#dashBars").innerHTML=[
+      {k:"Rides completed",v:7,max:12,t:"linear-gradient(90deg,#34d399,#22d3ee)"},
+      {k:"Rides cancelled",v:1,max:12,t:"linear-gradient(90deg,#fb7185,#f43f5e)"},
+      {k:"Safety checks done",v:9,max:12,t:"linear-gradient(90deg,#a78bfa,#7c3aed)"}
+    ].map(x=>`<div class="bar-row"><div class="lab"><span>${x.k}</span><b>${x.v}</b></div>
+      <div class="track"><i style="width:${Math.round(x.v/x.max*100)}%;background:${x.t}"></i></div></div>`).join("");
+  }
+};
+
+/* ---------- 13. BOOT --------------------------------------------------- */
+window.addEventListener("DOMContentLoaded",()=>{
+  if(Store.token() && Store.user()) App.enter();
+  // keyboard: Esc closes modals
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ Modal.close(); SOS.close(); } });
+});
+</script>
+</body>
+</html>
