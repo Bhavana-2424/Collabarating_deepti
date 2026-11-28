@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Backend exclusions
+venv/
+.env
+__pycache__/
+*.pyc
+*.db
