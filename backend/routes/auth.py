@@ -31,11 +31,12 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
         )
 
     new_user = User(
-        full_name=user.full_name,
-        email=email,
-        hashed_password=hash_password(user.password),
-        role="user"
-    )
+    full_name=user.full_name,
+    email=email,
+    hashed_password=hash_password(user.password),
+    phone=user.phone,
+    role="user"
+)
 
     db.add(new_user)
 

@@ -1,24 +1,31 @@
-
-from sqlalchemy import create_engine
+from pathlib import Path
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# SQLite database URL
-DATABASE_URL = "sqlite:///./women_safety.db"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / "women_safety.db"
 
-# Create database engine
+DATABASE_URL = f"sqlite:///{DB_PATH.as_posix()}"
+
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False}
 )
 
-# Create database sessions
+
+@event.listens_for(engine, "connect")
+def enable_foreign_keys(dbapi_connection, connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON")
+    cursor.close()
+
+
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
     bind=engine
 )
 
-# Base class for database models
 Base = declarative_base()
 
 

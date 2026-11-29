@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SafeHer — Women Safety Platform</title>
-<meta name="description" content="SafeHer: book verified female drivers and view safety-zone information." />
+<meta name="description" content="SafeHer: women-focused ride booking prototype." />
 <style>
 /* ============================================================
    SafeHer UI  —  Member 1 (Frontend/UI)
@@ -379,19 +379,9 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
       <div class="logo-mark">🛡️</div>
       <div class="logo-text">Safe<span>Her</span></div>
     </div>
-    <h1>Travel with <em>women drivers</em>,<br/>not with doubt.</h1>
-    <p>Book verified female drivers in seconds and see how safe your route looks before you step out. Built by women, for women.</p>
-    <div class="pill-list">
-      <div class="pill">✅ <b>Verified</b> female drivers</div>
-      <div class="pill">📍 Live <b>safety-zone</b> map</div>
-      <div class="pill">🆘 One-tap <b>SOS</b></div>
-      <div class="pill">💰 Transparent fare</div>
-    </div>
-    <div class="row" style="gap:26px;color:#8b80a8;font-size:12.5px">
-      <div><b style="color:#fff;font-size:19px;display:block">1,200+</b> verified drivers</div>
-      <div><b style="color:#fff;font-size:19px;display:block">18k+</b> safe rides</div>
-      <div><b style="color:#fff;font-size:19px;display:block">4.9★</b> avg rating</div>
-    </div>
+    <h1>Ride booking <em>designed for women</em>.</h1>
+    <p>A women-focused ride booking prototype. Browse admin-approved driver profiles, request rides and share feedback. Identity verification is not implemented.</p>
+    <div class="pill-list"><div class="pill">Ride booking</div><div class="pill">Driver applications</div><div class="pill">Ratings and reviews</div></div>
   </div>
 
   <div class="auth-card glass">
@@ -412,10 +402,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
       </div>
       <div class="err" id="liErr"></div>
       <button class="btn btn-primary btn-block" type="submit" style="margin-top:6px">Log in →</button>
-      <div class="demo-hint">
-        <b>Demo login:</b> priya@example.com / 123456<br/>
-        Or just click <a href="#" onclick="Auth.demo(event)" style="color:#ffb3cd;font-weight:700">Continue as demo user</a>
-      </div>
+
     </form>
 
     <!-- SIGNUP -->
@@ -430,11 +417,11 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
       </div>
       <div class="field">
         <label for="suPhone">Phone</label>
-        <input class="input" id="suPhone" placeholder="+91 90000 00000" inputmode="tel" />
+        <input class="input" id="suPhone" placeholder="9000000000" inputmode="tel" />
       </div>
       <div class="field">
         <label for="suPass">Password</label>
-        <input class="input" id="suPass" type="password" placeholder="Min 6 characters" autocomplete="new-password" />
+        <input class="input" id="suPass" type="password" placeholder="Min 8 characters" autocomplete="new-password" />
       </div>
       <div class="field">
         <label for="suRole">I am a</label>
@@ -485,7 +472,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
     </button>
     <button class="nav-btn" data-page="drivers" onclick="App.go('drivers')">
       <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 5.5a3 3 0 0 1 0 5.8"/><path d="M18.5 20c0-2.4-.6-4-1.8-5"/></svg> Find a driver
-      <span class="nav-badge" id="badgeDrivers">8</span>
+      <span class="nav-badge" id="badgeDrivers">0</span>
     </button>
     <button class="nav-btn" data-page="booking" onclick="App.go('booking')">
       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg> Book a ride
@@ -519,12 +506,12 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
     <section class="page on" id="page-dashboard">
       <div class="page-head">
         <h2>Hi <span id="greetName">there</span> 👋</h2>
-        <p>Here's your safety snapshot for today.</p>
+        <p>Here is your booking activity.</p>
       </div>
 
       <div class="hero">
         <h3>Where are you headed today?</h3>
-        <p>Pick a verified female driver near you. Live availability updates every few seconds.</p>
+        <p>Browse available admin-approved driver profiles. Availability is refreshed when you open driver search.</p>
         <div class="row wrap">
           <button class="btn btn-primary" onclick="App.go('drivers')">Find a driver →</button>
           <button class="btn btn-ghost" onclick="App.go('safety')">Check route safety</button>
@@ -537,7 +524,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
         <div class="glass card-pad">
           <div class="spread" style="margin-bottom:16px">
             <div>
-              <div class="card-title">Drivers available near you</div>
+              <div class="card-title">Available drivers</div>
               <div class="card-sub" style="margin:0">Sorted by rating</div>
             </div>
             <button class="btn btn-ghost btn-sm" onclick="App.go('drivers')">View all</button>
@@ -549,9 +536,9 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
           <div class="glass card-pad">
             <div class="card-title">Safety tips</div>
             <div class="card-sub">Small habits, big difference</div>
-            <div class="tip"><span class="e">📱</span><div>Share your live trip link with one trusted contact before you start.</div></div>
-            <div class="tip"><span class="e">🔢</span><div>Verify the vehicle number and driver photo before getting in.</div></div>
-            <div class="tip"><span class="e">🧭</span><div>Prefer routes marked <b>Lower risk</b> — they may be a few minutes longer.</div></div>
+            <div class="tip"><span class="e">📱</span><div>Share your trip details with a trusted contact before you start.</div></div>
+            <div class="tip"><span class="e">🔢</span><div>Check the vehicle number before getting in.</div></div>
+            <div class="tip"><span class="e">🧭</span><div>Choose familiar, well-lit routes when possible.</div></div>
           </div>
           <div class="glass card-pad">
             <div class="card-title" style="margin-bottom:14px">Your activity</div>
@@ -564,8 +551,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
     <!-- ================= DRIVERS ================= -->
     <section class="page" id="page-drivers">
       <div class="page-head">
-        <h2>Find a female driver</h2>
-        <p>Filter by language, vehicle, rating and availability. All drivers are ID-verified.</p>
+        <h2>Find a driver</h2>
+        <p>Filter by language, vehicle, rating and availability. Profiles are admin-approved; identity checks are not implemented.</p>
       </div>
 
       <div class="toolbar">
@@ -590,7 +577,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
           <option value="rating">Sort: Top rated</option>
           <option value="price">Sort: Lowest fare</option>
           <option value="rides">Sort: Most rides</option>
-          <option value="eta">Sort: Nearest</option>
+
         </select>
       </div>
 
@@ -643,7 +630,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
                 </select>
               </div>
               <div class="field">
-                <label for="bPay">Payment</label>
+                <label for="bPay">Payment preference (not processed)</label>
                 <select class="input" id="bPay" onchange="Booking.summary()">
                   <option>Cash</option><option>UPI</option><option>Card</option>
                 </select>
@@ -679,12 +666,12 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
             <button class="btn btn-ghost btn-block" style="margin-top:16px" onclick="App.go('drivers')">Change driver</button>
           </div>
           <div class="glass card-pad">
-            <div class="card-title" style="margin-bottom:12px">Safety features included</div>
+            <div class="card-title" style="margin-bottom:12px">Prototype limitations</div>
             <div class="bars">
-              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Live trip sharing link</div>
-              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Verified female driver</div>
-              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> In-app SOS button</div>
-              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Route risk preview</div>
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Trip sharing not implemented</div>
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Admin-approved driver profile</div>
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> SOS alerts not implemented</div>
+              <div class="row" style="gap:9px;font-size:12.5px;color:#c9bfe4"><span>✅</span> Route risk analysis pending</div>
             </div>
           </div>
         </div>
@@ -699,7 +686,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
       </div>
       <div class="chips-row" id="bkFilters">
         <button class="chip-btn on" data-f="all" onclick="Bookings.filter('all',this)">All</button>
-        <button class="chip-btn" data-f="confirmed" onclick="Bookings.filter('confirmed',this)">Confirmed</button>
+        <button class="chip-btn" data-f="confirmed" onclick="Bookings.filter('confirmed',this)">Accepted</button>
         <button class="chip-btn" data-f="completed" onclick="Bookings.filter('completed',this)">Completed</button>
         <button class="chip-btn" data-f="cancelled" onclick="Bookings.filter('cancelled',this)">Cancelled</button>
       </div>
@@ -846,8 +833,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
         <div style="flex:1">
           <h3 style="font-size:20px" id="pfName">Priya Sharma</h3>
           <div class="row wrap" style="margin-top:8px">
-            <span class="chip green">✅ Verified account</span>
-            <span class="chip teal">⭐ 4.9 rider rating</span>
+            <span class="chip green">Registered account</span>
+            <span class="chip teal">Prototype account</span>
             <span class="chip pink" id="pfRoleChip">Rider</span>
           </div>
         </div>
@@ -893,7 +880,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
 
     <!-- ================= BECOME A DRIVER ================= -->
     <section class="page" id="page-driver-apply">
-      <div class="page-head"><h2>Become a driver</h2><p>Join 1,200+ women earning on their own schedule.</p></div>
+      <div class="page-head"><h2>Become a driver</h2><p>Apply for administrator approval.</p></div>
       <div class="two-col">
         <div class="glass card-pad">
           <div class="card-title">Driver application</div>
@@ -917,10 +904,10 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
         <div class="glass card-pad">
           <div class="card-title">Why drive with SafeHer</div>
           <div class="card-sub">Built around your safety</div>
-          <div class="tip"><span class="e">💸</span><div><b>Keep 88%</b> of every fare. Weekly payouts, no hidden deductions.</div></div>
+          <div class="tip"><span class="e">💸</span><div><b>Payment processing is not implemented.</b></div></div>
           <div class="tip"><span class="e">🕒</span><div><b>Go online/offline</b> whenever you want — full control of your hours.</div></div>
-          <div class="tip"><span class="e">🛡️</span><div><b>Rider verification</b> and 24×7 SOS support on every trip.</div></div>
-          <div class="tip"><span class="e">🎓</span><div><b>Free training</b> on route planning and self-defence basics.</div></div>
+          <div class="tip"><span class="e">🛡️</span><div><b>Identity verification</b> and SOS delivery are not implemented.</div></div>
+          <div class="tip"><span class="e">🎓</span><div><b>Training</b> is not provided by this prototype.</div></div>
         </div>
       </div>
     </section>
@@ -935,13 +922,13 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
   <div class="modal sos-modal">
     <div class="sos-ring">🆘</div>
     <h3>Emergency assistance</h3>
-    <div class="sub">Your live location will be sent to your emergency contacts and the local helpline.</div>
+    <div class="sub">This prototype cannot send emergency alerts or share your location. In an emergency, call 112.</div>
     <div class="summary" style="text-align:left;margin-bottom:18px">
       <div class="r"><span>Women Helpline</span><b>1091</b></div>
       <div class="r"><span>Police</span><b>112</b></div>
       <div class="r"><span>Shared with</span><b id="ecName">Not set</b></div>
     </div>
-    <button class="btn btn-primary btn-block" onclick="SOS.trigger()">Send alert now</button>
+    <button class="btn btn-primary btn-block" disabled>Alert delivery unavailable</button>
     <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="SOS.close()">Cancel</button>
   </div>
 </div>
@@ -965,101 +952,175 @@ h1,h2,h3,h4{margin:0;line-height:1.2}
    Change USE_MOCK to false and set API_BASE to your FastAPI URL to go live.
    Every function returns a Promise, exactly like fetch() would.
 ------------------------------------------------------------------------- */
+
 const API = (() => {
-  const USE_MOCK = true;
-  const API_BASE = "http://127.0.0.1:8000";  // Member 2's FastAPI server
+  const API_BASE = "http://127.0.0.1:8000";
 
-  const delay = (ms=280) => new Promise(r => setTimeout(r, ms));
-
-  async function call(path, {method="GET", body=null, token=null} = {}) {
+  async function call(path, {
+    method = "GET",
+    body = null,
+    token = Store.token()
+  } = {}) {
     const res = await fetch(API_BASE + path, {
       method,
       headers: {
         "Content-Type": "application/json",
-        ...(token ? {Authorization: "Bearer " + token} : {})
+        ...(token ? {
+          Authorization: "Bearer " + token
+        } : {})
       },
       body: body ? JSON.stringify(body) : undefined
     });
+
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || data.message || "Request failed");
+
+    if (!res.ok) {
+      const message = Array.isArray(data.detail)
+        ? data.detail.map(x => x.msg).join(", ")
+        : data.detail || "Request failed";
+
+      throw new Error(message);
+    }
+
     return data;
   }
 
-  /* ---- MOCK data (mirrors docs/api-contract.md) ---- */
-  const MOCK_DRIVERS = [
-    {id:1,name:"Ananya Rao",area:"Indiranagar",city:"Bengaluru",vehicle:"Car",vno:"KA 05 MJ 4821",
-     rating:4.9,rides:1240,farePerKm:18,etaMin:4,available:true,verified:true,experience:6,
-     langs:["Kannada","Hindi","English"],avatar:"AR",tone:"purple",bio:"Calm, punctual and knows the city's shortcuts."},
-    {id:2,name:"Meera Nair",area:"Koramangala",city:"Bengaluru",vehicle:"Scooter",vno:"KA 03 HS 9930",
-     rating:4.8,rides:860,farePerKm:12,etaMin:6,available:true,verified:true,experience:3,
-     langs:["Malayalam","English","Tamil"],avatar:"MN",tone:"teal",bio:"Quick short-distance rides, always with a spare helmet."},
-    {id:3,name:"Fatima Sheikh",area:"Whitefield",city:"Bengaluru",vehicle:"Cab",vno:"KA 51 CQ 2210",
-     rating:4.9,rides:2105,farePerKm:21,etaMin:9,available:true,verified:true,experience:8,
-     langs:["Urdu","Hindi","Kannada"],avatar:"FS",tone:"orange",bio:"Airport specialist. Very high repeat-rider rate."},
-    {id:4,name:"Divya Menon",area:"Jayanagar",city:"Bengaluru",vehicle:"Auto",vno:"KA 02 AD 7712",
-     rating:4.7,rides:640,farePerKm:15,etaMin:7,available:true,verified:true,experience:4,
-     langs:["Kannada","English"],avatar:"DM",tone:"green",bio:"Friendly, prefers main roads at night."},
-    {id:5,name:"Sneha Kulkarni",area:"HSR Layout",city:"Bengaluru",vehicle:"Car",vno:"KA 01 ZX 3344",
-     rating:4.6,rides:410,farePerKm:17,etaMin:5,available:true,verified:true,experience:2,
-     langs:["Marathi","Hindi","English"],avatar:"SK",tone:"pink",bio:"Music-on rides, non-smoker vehicle."},
-    {id:6,name:"Ritu Verma",area:"Hebbal",city:"Bengaluru",vehicle:"Scooter",vno:"KA 04 PT 1188",
-     rating:4.8,rides:980,farePerKm:13,etaMin:11,available:false,verified:true,experience:5,
-     langs:["Hindi","English"],avatar:"RV",tone:"purple",bio:"Currently offline — back around 7 PM."},
-    {id:7,name:"Kavya Iyer",area:"Marathahalli",city:"Bengaluru",vehicle:"Car",vno:"KA 53 LM 6621",
-     rating:4.9,rides:1560,farePerKm:19,etaMin:8,available:true,verified:true,experience:7,
-     langs:["Tamil","Kannada","English"],avatar:"KI",tone:"teal",bio:"Tech-park regular, familiar with all gates."},
-    {id:8,name:"Aarti Singh",area:"Rajajinagar",city:"Bengaluru",vehicle:"Auto",vno:"KA 41 BN 5590",
-     rating:4.5,rides:290,farePerKm:14,etaMin:14,available:false,verified:true,experience:1,
-     langs:["Hindi","Kannada"],avatar:"AS",tone:"orange",bio:"New on SafeHer, high on care."}
-  ];
+  function mapUser(u) {
+    return {
+      ...u,
+      name: u.full_name,
+      city: "",
+      ec: ""
+    };
+  }
+
+  function mapBooking(b) {
+    const d = Drivers.all.find(
+      x => x.id === b.provider_id
+    );
+
+    return {
+      id: String(b.id),
+      driverId: b.provider_id,
+      driverName: d?.name || `Driver #${b.provider_id}`,
+      driverTone: "purple",
+      pickup: b.pickup,
+      drop: b.destination,
+      date: b.ride_date,
+      time: b.ride_time,
+      rideType: b.ride_type,
+      seats: b.seats,
+      pay: b.payment_method,
+      notes: b.notes,
+      total: b.total_fare,
+      status: b.status
+    };
+  }
 
   return {
-    USE_MOCK, API_BASE,
-    async login(email, password){
-      if(USE_MOCK){
-        await delay();
-        if(!email || password.length < 6) throw new Error("Enter a valid email and a 6+ character password");
-        return {token:"demo-token-123", user: Store.ensureUser(email)};
-      }
-      return call("/api/auth/login", {method:"POST", body:{email,password}});
+    USE_MOCK: false,
+    API_BASE,
+
+    async login(email, password) {
+      const result = await call("/auth/login", {
+        method: "POST",
+        body: { email, password },
+        token: null
+      });
+
+      const user = await call("/auth/me", {
+        token: result.access_token
+      });
+
+      return {
+        token: result.access_token,
+        user: mapUser(user)
+      };
     },
-    async signup(payload){
-      if(USE_MOCK){
-        await delay();
-        return {token:"demo-token-123", user: Store.createUser(payload)};
-      }
-      return call("/api/auth/register", {method:"POST", body:payload});
+
+    async signup(p) {
+      await call("/auth/register", {
+        method: "POST",
+        token: null,
+        body: {
+          full_name: p.name,
+          email: p.email,
+          password: p.password,
+          phone: p.phone
+        }
+      });
+
+      return this.login(p.email, p.password);
     },
-    async getDrivers(){
-      if(USE_MOCK){ await delay(420); return MOCK_DRIVERS; }
-      return call("/api/drivers");
+
+    async getDrivers() {
+      const rows = await call("/providers/search");
+
+      return rows.map(d => ({
+        id: d.id,
+        name: d.full_name || `Driver #${d.id}`,
+        area: d.location,
+        city: d.city,
+        vehicle: d.vehicle_type,
+        vno: d.vehicle_number,
+        rating: d.rating,
+        reviewCount: d.review_count,
+        rides: d.completed_rides,
+        farePerKm: d.fare_per_km,
+        etaMin: null,
+        available: d.available,
+        verified: d.verified,
+        experience: d.experience,
+        langs: (d.languages || "")
+          .split(",").map(x => x.trim()).filter(Boolean),
+        avatar: initials(d.full_name || "Driver"),
+        tone: "purple",
+        bio: d.description
+      }));
     },
-    async createBooking(payload){
-      if(USE_MOCK){ await delay(500); return {id:"BK"+Math.floor(Math.random()*9000+1000), ...payload}; }
-      return call("/api/bookings", {method:"POST", body:payload, token:Store.token()});
+
+    async createBooking(p) {
+      const result = await call("/bookings/", {
+        method: "POST",
+        body: {
+          provider_id: p.driverId,
+          pickup: p.pickup,
+          destination: p.drop,
+          ride_date: p.date,
+          ride_time: p.time,
+          ride_type: p.rideType,
+          seats: Number(p.seats),
+          payment_method: p.pay,
+          notes: p.notes
+        }
+      });
+
+      return mapBooking(result);
     },
-    async getBookings(){
-      if(USE_MOCK){ await delay(200); return Store.bookings(); }
-      return call("/api/bookings", {token:Store.token()});
+
+    async getBookings() {
+      const rows = await call("/bookings/my-bookings");
+      return rows.map(mapBooking);
     },
-    async cancelBooking(id){
-      if(USE_MOCK){ await delay(250); return {ok:true}; }
-      return call(`/api/bookings/${id}/cancel`, {method:"POST", token:Store.token()});
+
+    async cancelBooking(id) {
+      return call(`/bookings/${id}/cancel`, {
+        method: "POST"
+      });
     },
-    /* Module B — Member 2 exposes these later */
-    async getRouteOptions(origin, dest, time){
-      if(USE_MOCK){
-        await delay(600);
-        return [
-          {id:"r1", label:"Fastest",  minutes:38, km:22.4, riskScore:0.68, risk:"Elevated",  note:"Outer ring road · less lighting"},
-          {id:"r2", label:"Balanced", minutes:44, km:24.1, riskScore:0.34, risk:"Moderate",  note:"Main arterials · high footfall", recommended:true},
-          {id:"r3", label:"Safest",   minutes:51, km:26.8, riskScore:0.21, risk:"Lower",     note:"Lit inner roads · police patrols"}
-        ];
-      }
-      return call("/api/risk/route", {method:"POST", body:{origin, dest, time}});
+
+    async completeBooking(id) {
+      return call(`/bookings/${id}/complete`, {
+        method: "PATCH"
+      });
+    },
+
+    async getRouteOptions() {
+      throw new Error("Module B is not implemented yet");
     }
   };
 })();
+
 
 /* ---------- 2. STORE (demo persistence) --------------------------------- */
 const Store = {
@@ -1107,7 +1168,7 @@ function toast(msg, type="info"){
   const icons={ok:"✅",err:"⚠️",info:"ℹ️"};
   const el=document.createElement("div");
   el.className="toast "+(type==="ok"?"ok":type==="err"?"err":"");
-  el.innerHTML=`<span class="ti">${icons[type]||"ℹ️"}</span><span>${msg}</span>`;
+  el.innerHTML=`<span class="ti">${icons[type]||"ℹ️"}</span><span>${esc(msg)}</span>`;
   document.getElementById("toasts").appendChild(el);
   setTimeout(()=>{el.style.opacity="0";el.style.transform="translateX(28px)";
     el.style.transition=".3s"; setTimeout(()=>el.remove(),320)},3600);
@@ -1130,7 +1191,7 @@ const Auth = {
     const email=$("#liEmail").value.trim(), pass=$("#liPass").value;
     $("#liErr").textContent="";
     if(!email) { $("#liErr").textContent="Please enter your email."; $("#liEmail").classList.add("invalid"); return; }
-    if(pass.length<6){ $("#liErr").textContent="Password must be at least 6 characters."; $("#liPass").classList.add("invalid"); return; }
+    if(pass.length<8 || pass.length>128){ $("#liErr").textContent="Password must contain 8 to 128 characters."; $("#liPass").classList.add("invalid"); return; }
     try{
       const {token,user}=await API.login(email,pass);
       Store.setSession(token,user); App.enter(); toast("Welcome back, "+user.name.split(" ")[0]+"!","ok");
@@ -1143,11 +1204,11 @@ const Auth = {
     $("#suErr").textContent="";
     if(!name)  { $("#suErr").textContent="Please enter your full name."; return; }
     if(!/^\S+@\S+\.\S+$/.test(email)){ $("#suErr").textContent="Enter a valid email address."; return; }
-    if(!phone){ $("#suErr").textContent="Please enter your phone number."; return; }
-    if(pass.length<6){ $("#suErr").textContent="Password must be at least 6 characters."; return; }
+    if(!/^\d{10}$/.test(phone)){ $("#suErr").textContent="Enter a 10-digit phone number."; return; }
+    if(pass.length<8 || pass.length>128){ $("#suErr").textContent="Password must contain 8 to 128 characters."; return; }
     try{
-      const {token,user}=await API.signup({name,email,phone,role});
-      Store.setSession(token,user); App.enter(); toast("Account created — welcome to SafeHer!","ok");
+      const {token,user}=await API.signup({name,email,phone,password:pass,role})
+      Store.setSession(token,user); App.enter(); if(role==="driver") App.go("driver-apply"); toast("Account created — welcome to SafeHer!","ok");
     }catch(err){ $("#suErr").textContent=err.message; }
   },
   demo(e){ e.preventDefault();
@@ -1196,12 +1257,12 @@ const Drivers = {
       this.all = await API.getDrivers();
       this.buildLangChips(); this.render(); Dashboard.render();
       $("#badgeDrivers").textContent = this.all.filter(d=>d.available).length;
-    }catch(e){ toast("Could not load drivers","err"); }
+    }catch(e){ this.all=[]; $("#driverGrid").textContent="Could not load drivers. Reopen search to retry."; $("#badgeDrivers").textContent="0"; toast("Could not load drivers","err"); }
   },
   buildLangChips(){
     const langs=[...new Set(this.all.flatMap(d=>d.langs||[]))].sort();
     $("#langChips").innerHTML = langs.map(l=>
-      `<button class="chip-btn" data-lang="${esc(l)}" onclick="Drivers.toggleLang('${esc(l)}',this)">${esc(l)}</button>`
+      `<button class="chip-btn" data-lang="${esc(l)}" onclick="Drivers.toggleLang(this.dataset.lang,this)">${esc(l)}</button>`
     ).join("");
   },
   toggleLang(l,btn){ btn.classList.toggle("on");
@@ -1240,7 +1301,7 @@ const Drivers = {
         <span class="chip ${d.available?'green':'amber'}">${d.available?'Available':'Offline'}</span>
       </div>
       <div class="dc-meta">
-        <div><span>Rating</span><b><span class="stars">★ ${d.rating}</span> <small class="muted">(${d.rides})</small></b></div>
+        <div><span>Rating</span><b><span class="stars">${d.rating == null ? "Not rated" : "★ " + d.rating}</span> <small class="muted">(${d.reviewCount ?? 0} reviews)</small></b></div>
         <div><span>Arrives in</span><b>${d.available?d.etaMin+" min":"—"}</b></div>
         <div><span>Fare</span><b>₹${d.farePerKm}/km</b></div>
         <div><span>Vehicle no.</span><b style="font-size:11.5px">${esc(d.vno)}</b></div>
@@ -1278,8 +1339,8 @@ const Drivers = {
           <h3 style="margin:0">${esc(d.name)}</h3>
           <div class="muted" style="font-size:12.5px;margin-top:4px">${esc(d.area)}, ${esc(d.city)}</div>
           <div class="row wrap" style="margin-top:8px">
-            <span class="chip green">✓ Verified</span>
-            <span class="chip teal">★ ${d.rating}</span>
+            <span class="chip green">✓ Admin approved</span>
+            <span class="chip teal">${d.rating == null ? "Not rated" : "★ " + d.rating}</span>
             <span class="chip">${d.rides} rides</span>
           </div>
         </div>
@@ -1603,11 +1664,761 @@ const Dashboard = {
 };
 
 /* ---------- 13. BOOT --------------------------------------------------- */
-window.addEventListener("DOMContentLoaded",()=>{
-  if(Store.token() && Store.user()) App.enter();
+window.addEventListener("DOMContentLoaded",async ()=>{
+  if(Store.token() && Store.user()) {
+    try { const u=await API.driverCall("/auth/me"); Store.setSession(Store.token(), {...u,name:u.full_name}); App.enter(); }
+    catch(e) { Store.clear(); toast("Please log in again.","err"); }
+  }
   // keyboard: Esc closes modals
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ Modal.close(); SOS.close(); } });
 });
+
+
+// ========== REAL BACKEND INTEGRATION ==========
+
+// Use a separate store to avoid old mock sessions
+Store.k = "safeher.live.v2";
+Store.setSession = function(token,user){ this._save({token,user}); };
+Store.clear = function(){ this._save({}); };
+
+// Load real booking history
+Bookings.refresh = async function () {
+  const rows = await API.getBookings();
+  const db = Store._db();
+  db.bookings = rows;
+  Store._save(db);
+  this.render();
+  Dashboard.render();
+};
+
+// Submit real ride booking
+Booking.submit = async function (e) {
+  e.preventDefault();
+
+  const d = Store.selectedDriver();
+  const err = $("#bkErr");
+  err.textContent = "";
+
+  if (!d) {
+    err.textContent = "Please select a driver.";
+    return;
+  }
+
+  try {
+    const result = await API.createBooking({
+      driverId: d.id,
+      pickup: $("#bPickup").value.trim(),
+      drop: $("#bDrop").value.trim(),
+      date: $("#bDate").value,
+      time: $("#bTime").value,
+      rideType: this.rideTypes.find(
+        r => r.id === this.ride
+      ).nm,
+      seats: $("#bSeats").value,
+      pay: $("#bPay").value,
+      notes: $("#bNotes").value.trim()
+    });
+
+    toast("Booking request submitted", "ok");
+    App.go("bookings");
+
+  } catch (error) {
+    err.textContent = error.message;
+  }
+};
+
+// Display real booking statuses
+Bookings.render = function () {
+  const all = Store.bookings();
+
+  const active = all.filter(b =>
+    ["pending", "accepted"].includes(b.status)
+  ).length;
+
+  $("#badgeBookings").textContent = active;
+  $("#miniCount").textContent = active;
+
+  const filter = this.filterBy === "confirmed"
+    ? "accepted" : this.filterBy;
+
+  const list = filter === "all"
+    ? all
+    : all.filter(b => b.status === filter);
+
+  $("#bkList").innerHTML = list.length
+    ? list.map(b => `
+      <div class="bk glass">
+        <div class="avatar purple">
+          ${esc(initials(b.driverName))}
+        </div>
+
+        <div class="info">
+          <div class="t1">
+            ${esc(b.pickup)} → ${esc(b.drop)}
+          </div>
+
+          <div class="t2">
+            ${esc(b.driverName)} · ${esc(b.rideType)}
+          </div>
+
+          <div class="t3">
+            #${esc(b.id)} · ${esc(b.date)}
+            at ${esc(b.time)}
+          </div>
+        </div>
+
+        <span class="chip ${
+          b.status === "accepted" ? "green" :
+          b.status === "pending" ? "amber" :
+          b.status === "completed" ? "teal" : "red"
+        }">
+          ${esc(b.status.toUpperCase())}
+        </span>
+
+        <div class="row" style="gap:7px">
+          ${["pending", "accepted"].includes(b.status)
+            ? `<button class="btn btn-danger btn-sm"
+                onclick="Bookings.cancel(${Number(b.id)})">
+                Cancel
+               </button>` : ""}
+
+          ${b.status === "accepted"
+            ? `<button class="btn btn-soft btn-sm"
+                onclick="Bookings.complete(${Number(b.id)})">
+                Complete
+               </button>` : ""}
+        </div>
+      </div>
+    `).join("")
+    : '<div class="empty">No bookings found.</div>';
+};
+
+// Cancel through backend
+Bookings.cancel = async function (id) {
+  if (!confirm("Cancel this booking?")) return;
+
+  try {
+    await API.cancelBooking(id);
+    await this.refresh();
+    toast("Booking cancelled", "ok");
+  } catch (error) {
+    toast(error.message, "err");
+  }
+};
+
+// Complete through backend
+Bookings.complete = async function (id) {
+  try {
+    await API.completeBooking(id);
+    await this.refresh();
+    toast("Ride completed", "ok");
+  } catch (error) {
+    toast(error.message, "err");
+  }
+};
+
+// Disable unfinished features
+Auth.demo = function (e) {
+  e.preventDefault();
+  toast("Please log in using a registered account.");
+};
+
+SOS.trigger = function () {
+  toast("SOS service is not connected yet.", "err");
+  this.close();
+};
+
+Profile.save = function (e) {
+  e.preventDefault();
+  toast("Profile editing is not connected yet.");
+};
+
+DriverApply.submit = function (e) {
+  e.preventDefault();
+  toast("Driver application UI is not connected yet.");
+};
+
+// Refresh data when opening bookings
+const originalGo = App.go.bind(App);
+
+App.go = function (page) {
+  if (["safety", "routes"].includes(page)) {
+    toast("Module B is under development.");
+    return;
+  }
+
+  originalGo(page);
+
+  if (page === "bookings") {
+    Bookings.refresh().catch(error =>
+      toast(error.message, "err")
+    );
+  }
+};
+
+// Refresh real data after login
+const originalEnter = App.enter.bind(App);
+
+App.enter = function () {
+  originalEnter();
+
+  Bookings.refresh().catch(error =>
+    toast(error.message, "err")
+  );
+};
+
+// Display actual dashboard statistics
+Dashboard.render = function () {
+  const bookings = Store.bookings();
+
+  const stats = [
+    {
+      k: "Available drivers",
+      v: Drivers.all.filter(d => d.available).length
+    },
+    {
+      k: "Active bookings",
+      v: bookings.filter(b =>
+        ["pending", "accepted"].includes(b.status)
+      ).length
+    },
+    {
+      k: "Rides completed",
+      v: bookings.filter(b =>
+        b.status === "completed"
+      ).length
+    },
+    {
+      k: "Rides cancelled",
+      v: bookings.filter(b =>
+        b.status === "cancelled"
+      ).length
+    }
+  ];
+
+  $("#dashStats").innerHTML = stats.map(s => `
+    <div class="stat glass">
+      <div class="k">${s.k}</div>
+      <div class="v">${s.v}</div>
+    </div>
+  `).join("");
+
+  $("#dashDrivers").innerHTML =
+    Drivers.all.slice(0, 2)
+      .map(d => Drivers.card(d)).join("")
+    || '<div class="empty">No available drivers</div>';
+
+  $("#dashBars").textContent = `${bookings.length} total booking requests`;
+};
+
+// Remove simulated distance and total fare
+Booking.summary = function () {
+  const d = Store.selectedDriver();
+
+  $("#sumAvatar").textContent = d ? d.avatar : "?";
+  $("#sumName").textContent = d
+    ? d.name : "Select a driver";
+
+  $("#sumMeta").textContent = d
+    ? `${d.vehicle} · ${d.vno}` : "";
+
+  $("#sumDriver").textContent = d
+    ? d.area : "No driver selected";
+
+  $("#sumRows").innerHTML = `
+    <div class="r">
+      <span>Pickup</span>
+      <b>${esc($("#bPickup").value || "—")}</b>
+    </div>
+    <div class="r">
+      <span>Destination</span>
+      <b>${esc($("#bDrop").value || "—")}</b>
+    </div>
+    <div class="r">
+      <span>Fare per km</span>
+      <b>${d ? "₹" + d.farePerKm : "—"}</b>
+    </div>
+    <div class="r">
+      <span>Total fare</span>
+      <b>Not calculated yet</b>
+    </div>
+  `;
+
+  document.querySelectorAll("#fareGrid .pr")
+    .forEach(el => el.textContent = "—");
+
+  const notice = $("#noDriverNotice");
+  if (notice) notice.style.display = d ? "none" : "flex";
+};
+
+// Avoid displaying fabricated arrival times
+const originalCard = Drivers.card.bind(Drivers);
+
+Drivers.card = function (d) {
+  return originalCard(d)
+    .replaceAll("null min", "Not available")
+    .replaceAll("★ null", "Not rated")
+    .replaceAll("ID verified", "Admin approved");
+};
+
+// ========== END OF INTEGRATION ==========
+
+
+
+// ===== MODULE A: DRIVER SIDE INTEGRATION =====
+
+API.driverCall = async function(path, method = "GET", body = null) {
+  const res = await fetch(API.API_BASE + path, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + Store.token()
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  const data = await res.json().catch(() => ({}));
+
+  if (!res.ok) {
+    const error = new Error(
+      Array.isArray(data.detail)
+        ? data.detail.map(x => x.msg).join(", ")
+        : data.detail || "Request failed"
+    );
+    error.status = res.status;
+    throw error;
+  }
+
+  return data;
+};
+
+API.registerDriver = function(data) {
+  return API.driverCall("/providers/register", "POST", data);
+};
+
+API.getDriverProfile = function() {
+  return API.driverCall("/providers/me");
+};
+
+API.getRideRequests = function() {
+  return API.driverCall("/bookings/requests");
+};
+
+API.updateRideStatus = function(id, status) {
+  return API.driverCall(
+    `/bookings/${id}/status`,
+    "PATCH",
+    { status }
+  );
+};
+
+API.updateAvailability = function(available) {
+  return API.driverCall(
+    "/providers/availability",
+    "PATCH",
+    { available }
+  );
+};
+
+
+// ===== DRIVER DASHBOARD =====
+
+const DriverPanel = {
+
+  escape(value) {
+    const div = document.createElement("div");
+    div.textContent = String(value ?? "");
+    return div.innerHTML;
+  },
+
+  async load() {
+    const page = document.getElementById("page-driver-apply");
+    const formArea = page.querySelector(".two-col");
+
+    let panel = document.getElementById("liveDriverPanel");
+
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "liveDriverPanel";
+      page.appendChild(panel);
+    }
+
+    formArea.style.display = "none";
+    panel.style.display = "block";
+    panel.textContent = "Loading driver profile...";
+
+    try {
+      const driver = await API.getDriverProfile();
+      updateDriverLabel(true);
+      const requests = await API.getRideRequests();
+
+      const esc = this.escape;
+
+      panel.innerHTML = `
+        <div class="glass card-pad">
+          <div class="card-title">Driver dashboard</div>
+
+          <p>Vehicle: ${esc(driver.vehicle_type)}</p>
+          <p>Vehicle number: ${esc(driver.vehicle_number)}</p>
+          <p>Location: ${esc(driver.location)}</p>
+          <p>Fare per km: ₹${esc(driver.fare_per_km)}</p>
+
+          <p>Approval status:
+            <b>${driver.verified
+              ? "Admin approved"
+              : "Pending approval"}</b>
+          </p>
+
+          <p>Availability:
+            <b>${driver.available ? "Online" : "Offline"}</b>
+          </p>
+
+          <button class="btn btn-primary"
+            onclick="DriverPanel.toggle(${!driver.available})">
+            ${driver.available ? "Go offline" : "Go online"}
+          </button>
+
+          <button class="btn btn-ghost"
+            onclick="DriverPanel.load()">
+            Refresh
+          </button>
+        </div>
+
+        <div class="glass card-pad" style="margin-top:20px">
+          <div class="card-title">Ride requests</div>
+          <div class="card-sub">
+            View and manage your bookings
+          </div>
+
+          ${requests.length === 0
+            ? "<p>No ride requests yet.</p>"
+            : requests.map(b => `
+              <div class="glass card-pad"
+                style="margin-top:15px">
+
+                <b>Booking #${Number(b.id)}</b>
+
+                <p>Pickup: ${esc(b.pickup)}</p>
+                <p>Destination: ${esc(b.destination)}</p>
+                <p>Date: ${esc(b.ride_date)}</p>
+                <p>Time: ${esc(b.ride_time)}</p>
+                <p>Passengers: ${esc(b.seats)}</p>
+                <p>Payment: ${esc(b.payment_method)}</p>
+                <p>Status: <b>${esc(b.status)}</b></p>
+
+                ${b.status === "pending" ? `
+                  <button class="btn btn-primary"
+                    onclick="DriverPanel.changeStatus(
+                      ${Number(b.id)}, 'accepted'
+                    )">
+                    Accept
+                  </button>
+
+                  <button class="btn btn-ghost"
+                    onclick="DriverPanel.changeStatus(
+                      ${Number(b.id)}, 'rejected'
+                    )">
+                    Reject
+                  </button>
+                ` : ""}
+              </div>
+            `).join("")
+          }
+        </div>
+      `;
+
+    } catch (err) {
+      if (err.status === 404) {
+        updateDriverLabel(false);
+        panel.style.display = "none";
+        panel.innerHTML = "";
+        formArea.style.display = "";
+
+        document.getElementById("daName").readOnly = true;
+        document.getElementById("daPhone").readOnly = true;
+
+        page.querySelector(".page-head p").textContent =
+          "Apply to become a SafeHer driver.";
+
+        const infoCard = formArea.children[1];
+
+        if (infoCard) {
+          infoCard.innerHTML = `
+            <div class="card-title">Driver application process</div>
+            <p>1. Submit your vehicle details.</p>
+            <p>2. Wait for administrator approval.</p>
+            <p>3. Set your availability.</p>
+            <p>4. Receive and manage ride requests.</p>
+          `;
+        }
+
+        try {
+          const user = await API.driverCall("/auth/me");
+
+          document.getElementById("daName").value =
+            user.full_name || "";
+
+          document.getElementById("daPhone").value =
+            user.phone || "";
+
+        } catch (error) {
+          document.getElementById("daErr").textContent =
+            error.message;
+        }
+
+      } else {
+        panel.textContent = err.message;
+      }
+    }
+  },
+
+  async toggle(available) {
+    try {
+      await API.updateAvailability(available);
+      await this.load();
+    } catch (err) {
+      alert(err.message);
+    }
+  },
+
+  async changeStatus(id, status) {
+    try {
+      await API.updateRideStatus(id, status);
+      await this.load();
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+};
+
+
+// ===== REAL DRIVER APPLICATION =====
+
+DriverApply.submit = async function(event) {
+  event.preventDefault();
+
+  const value = id =>
+    document.getElementById(id).value.trim();
+
+  const error = document.getElementById("daErr");
+  const button = event.target.querySelector(
+    'button[type="submit"]'
+  );
+
+  error.textContent = "";
+  button.disabled = true;
+
+  try {
+    await API.registerDriver({
+      vehicle_type: value("daVeh"),
+      vehicle_number: value("daVno"),
+      location: value("daArea"),
+      city: "Bengaluru",
+      experience: Number(value("daExp")),
+      languages: value("daLang"),
+      fare_per_km: Number(value("daFare")),
+      description: "",
+      available: false
+    });
+
+    alert("Application submitted. Awaiting admin approval.");
+
+    await DriverPanel.load();
+
+  } catch (err) {
+    error.textContent = err.message;
+    error.style.display = "block";
+  } finally {
+    button.disabled = false;
+  }
+};
+
+
+// ===== CONNECT DRIVER PAGE TO NAVIGATION =====
+
+const previousDriverGo = App.go.bind(App);
+
+App.go = function(page, ...args) {
+  const result = previousDriverGo(page, ...args);
+
+  if (page === "driver-apply") {
+    DriverPanel.load();
+  }
+
+  return result;
+};
+
+
+
+// ===== MODULE A: REVIEW INTEGRATION =====
+
+API.submitReview = function(bookingId, rating, comment) {
+  return API.driverCall("/reviews/", "POST", {
+    booking_id: Number(bookingId),
+    rating: Number(rating),
+    comment: comment
+  });
+};
+
+const ReviewPanel = {
+  reviewed: new Set(),
+
+  async submit(bookingId) {
+
+    const ratingInput = prompt(
+      "Rate your driver from 1 to 5 stars:"
+    );
+
+    if (ratingInput === null) return;
+
+    const rating = Number(ratingInput);
+
+    if (!Number.isInteger(rating) ||
+        rating < 1 || rating > 5) {
+      alert("Please enter a rating between 1 and 5.");
+      return;
+    }
+
+    const commentInput = prompt(
+      "Write a short review about your ride:"
+    );
+
+    if (commentInput === null) return;
+
+    const comment = commentInput.trim();
+
+    if (comment.length < 2 || comment.length > 500) {
+      alert("Review must contain 2 to 500 characters.");
+      return;
+    }
+
+    try {
+      await API.submitReview(
+        bookingId,
+        rating,
+        comment
+      );
+
+      alert("Review submitted successfully!");
+
+      await Drivers.load();
+      await Bookings.refresh();
+
+    } catch (err) {
+      alert(err.message);
+    }
+  },
+
+  render(bookings) {
+
+    const page = document.getElementById("page-bookings");
+
+    if (!page) return;
+
+    let panel = document.getElementById("liveReviewPanel");
+
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "liveReviewPanel";
+      page.appendChild(panel);
+    }
+
+    const completed = bookings.filter(
+      b => b.status === "completed" && !this.reviewed.has(Number(b.id))
+    );
+
+    if (completed.length === 0) {
+      panel.innerHTML = "";
+      return;
+    }
+
+    panel.innerHTML = `
+      <div class="glass card-pad" style="margin-top:20px">
+
+        <div class="card-title">Rate your rides</div>
+
+        <div class="card-sub">
+          Share feedback about your completed rides.
+        </div>
+
+        ${completed.map(b => `
+          <div class="glass card-pad"
+               style="margin-top:12px">
+
+            <b>Booking #${Number(b.id)}</b>
+
+            <p>
+              ${DriverPanel.escape(b.pickup)}
+              →
+              ${DriverPanel.escape(b.destination)}
+            </p>
+
+            <button class="btn btn-primary"
+              onclick="ReviewPanel.submit(${Number(b.id)})">
+              ★ Write a review
+            </button>
+
+          </div>
+        `).join("")}
+
+      </div>
+    `;
+  }
+};
+
+
+// ===== LOAD COMPLETED RIDES FOR REVIEWS =====
+
+const previousReviewRefresh = Bookings.refresh.bind(Bookings);
+
+Bookings.refresh = async function(...args) {
+
+  await previousReviewRefresh(...args);
+
+  try {
+    const bookings = await API.getBookings();
+
+    const ids = [...new Set(bookings.filter(b=>b.status === "completed").map(b=>b.driverId))];
+    const reviews = await Promise.all(ids.map(id=>API.driverCall(`/reviews/provider/${id}`)));
+    ReviewPanel.reviewed = new Set(reviews.flat().filter(r=>r.user_id===Store.user()?.id).map(r=>Number(r.booking_id)));
+    ReviewPanel.render(bookings);
+
+  } catch (err) {
+    const panel=document.getElementById("liveReviewPanel"); if(panel) panel.textContent="Could not load review status. Reopen My bookings to retry.";
+    console.error("Review panel:", err.message);
+  }
+};
+
+// Final account and navigation cleanup
+function updateDriverLabel(isDriver) {
+  const label = isDriver ? "Driver Dashboard" : "Become a driver";
+  const role = Store.user()?.role === "admin" ? "Admin" : isDriver ? "Driver" : "Rider";
+  $("#topRole").textContent = role;
+  $("#pfRoleChip").textContent = role;
+  App.pages["driver-apply"] = label;
+  const nav = document.querySelector('[data-page="driver-apply"]');
+  nav.lastChild.textContent = " " + label;
+  $("#page-driver-apply .page-head h2").textContent = label;
+  $("#page-driver-apply .page-head p").textContent = isDriver ? "Manage your availability and ride requests." : "Apply for administrator approval.";
+  if ($("#page-driver-apply").classList.contains("on")) $("#pageCrumb").textContent=label;
+}
+const cleanupEnter=App.enter.bind(App);
+App.enter=function(){
+  cleanupEnter();
+  API.getDriverProfile().then(()=>updateDriverLabel(true)).catch(e=>{if(e.status===404) updateDriverLabel(false);});
+};
+const cleanupGo=App.go.bind(App);
+App.go=function(page,...args){
+  const result=cleanupGo(page,...args);
+  if(page==="drivers") Drivers.load();
+  if(page==="profile") $("#pfRoleChip").textContent=$("#topRole").textContent;
+  return result;
+};
+// Unimplemented controls must not suggest a working safety service.
+document.querySelectorAll('#page-profile .toggle, #page-profile form button, #page-profile .profile-head button').forEach(el=>{el.removeAttribute('onclick');el.setAttribute('disabled','');el.style.opacity='.5';});
+document.querySelectorAll('#page-profile form input').forEach(el=>el.readOnly=true);
+const privacyCard=document.querySelector('#page-profile .two-col > div:nth-child(2)');
+privacyCard.innerHTML='<div class="card-title">Account</div><p>Profile editing, trip sharing and SMS reminders are not implemented.</p><button class="btn btn-danger btn-block" onclick="Auth.logout()">Log out</button>';
 </script>
 </body>
 </html>

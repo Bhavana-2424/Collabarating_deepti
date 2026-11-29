@@ -1,4 +1,8 @@
 
+from sqlalchemy import func
+from models.review import Review
+from models.booking import Booking
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
@@ -16,10 +20,11 @@ from utils.dependencies import get_current_user, get_admin_user
 
 router = APIRouter(
     prefix="/providers",
-    tags=["Service Providers"]
+    tags=["Women Drivers"]
 )
 
 
+# Register a driver
 @router.post("/register", response_model=ProviderResponse, status_code=201)
 def register_provider(
     provider: ProviderCreate,
@@ -33,7 +38,7 @@ def register_provider(
     if existing:
         raise HTTPException(
             status_code=409,
-            detail="Provider profile already exists"
+            detail="Driver profile already exists"
         )
 
     new_provider = Provider(
@@ -50,7 +55,7 @@ def register_provider(
         db.rollback()
         raise HTTPException(
             status_code=409,
-            detail="Provider profile already exists"
+            detail="Driver profile or vehicle number already exists"
         )
 
     db.refresh(new_provider)
@@ -58,22 +63,28 @@ def register_provider(
     return new_provider
 
 
+# Search verified drivers
 @router.get("/search", response_model=list[ProviderResponse])
 def search_providers(
-    service_type: str = None,
-    location: str = None,
-    available: bool = True,
+    vehicle_type: str | None = None,
+    location: str | None = None,
+    available: bool | None = True,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
     query = db.query(Provider).filter(
-        Provider.available == available,
-        Provider.verified == True
+        Provider.verified == True,
+        Provider.user_id != current_user.id
     )
 
-    if service_type:
+    if available is not None:
         query = query.filter(
-            Provider.service_type.ilike(f"%{service_type}%")
+            Provider.available == available
+        )
+
+    if vehicle_type:
+        query = query.filter(
+            Provider.vehicle_type.ilike(f"%{vehicle_type}%")
         )
 
     if location:
@@ -81,9 +92,40 @@ def search_providers(
             Provider.location.ilike(f"%{location}%")
         )
 
-    return query.all()
+    results = []
+
+    for provider in query.all():
+        user = db.get(User, provider.user_id)
+
+        rating, review_count = db.query(
+            func.avg(Review.rating),
+            func.count(Review.id)
+        ).filter(
+            Review.provider_id == provider.id
+        ).one()
+
+        completed_rides = db.query(Booking).filter(
+            Booking.provider_id == provider.id,
+            Booking.status == "completed"
+        ).count()
+
+        data = ProviderResponse.model_validate(
+            provider
+        ).model_dump()
+
+        data.update({
+            "full_name": user.full_name,
+            "rating": round(float(rating), 1) if rating is not None else None,
+            "review_count": review_count,
+            "completed_rides": completed_rides
+        })
+
+        results.append(data)
+
+    return results
 
 
+# Get driver profile
 @router.get("/me", response_model=ProviderResponse)
 def get_my_provider_profile(
     db: Session = Depends(get_db),
@@ -96,12 +138,13 @@ def get_my_provider_profile(
     if not provider:
         raise HTTPException(
             status_code=404,
-            detail="Provider profile not found"
+            detail="Driver profile not found"
         )
 
     return provider
 
 
+# Update driver profile
 @router.put("/me", response_model=ProviderResponse)
 def update_provider_profile(
     update: ProviderUpdate,
@@ -115,12 +158,14 @@ def update_provider_profile(
     if not provider:
         raise HTTPException(
             status_code=404,
-            detail="Provider profile not found"
+            detail="Driver profile not found"
         )
 
     if (
-        provider.service_type != update.service_type
+        provider.vehicle_type != update.vehicle_type
+        or provider.vehicle_number != update.vehicle_number
         or provider.location != update.location
+        or provider.city != update.city
         or provider.experience != update.experience
         or provider.description != update.description
     ):
@@ -129,12 +174,21 @@ def update_provider_profile(
     for key, value in update.model_dump().items():
         setattr(provider, key, value)
 
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Vehicle number already registered"
+        )
+
     db.refresh(provider)
 
     return provider
 
 
+# Update driver availability
 @router.patch("/availability", response_model=ProviderResponse)
 def update_availability(
     update: AvailabilityUpdate,
@@ -148,7 +202,7 @@ def update_availability(
     if not provider:
         raise HTTPException(
             status_code=404,
-            detail="Provider profile not found"
+            detail="Driver profile not found"
         )
 
     provider.available = update.available
@@ -159,6 +213,7 @@ def update_availability(
     return provider
 
 
+# Admin: View unverified drivers
 @router.get("/unverified", response_model=list[ProviderResponse])
 def get_unverified_providers(
     db: Session = Depends(get_db),
@@ -169,6 +224,7 @@ def get_unverified_providers(
     ).all()
 
 
+# Admin: Verify driver
 @router.patch("/{provider_id}/verify", response_model=ProviderResponse)
 def verify_provider(
     provider_id: int,
@@ -182,7 +238,7 @@ def verify_provider(
     if not provider:
         raise HTTPException(
             status_code=404,
-            detail="Provider not found"
+            detail="Driver not found"
         )
 
     provider.verified = True

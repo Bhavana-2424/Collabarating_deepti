@@ -1,5 +1,4 @@
-
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, Float
 from database.connection import Base
 
 
@@ -13,9 +12,16 @@ class Provider(Base):
         unique=True, nullable=False
     )
 
-    service_type = Column(String(100), nullable=False)
+    vehicle_type = Column(String(50), nullable=False)
+    vehicle_number = Column(String(30), unique=True, nullable=False)
+
     location = Column(String(150), nullable=False)
+    city = Column(String(100), default="Bengaluru")
+
     experience = Column(Integer, nullable=False)
     description = Column(String(500))
+    languages = Column(String(200), default="Kannada,English")
+
+    fare_per_km = Column(Float, nullable=False)
     available = Column(Boolean, default=True)
     verified = Column(Boolean, default=False)

@@ -1,7 +1,5 @@
-
 from sqlalchemy import Column, Integer, String, DateTime
 from sqlalchemy.sql import func
-
 from database.connection import Base
 
 
@@ -15,6 +13,8 @@ class User(Base):
     email = Column(String(150), unique=True, index=True, nullable=False)
 
     hashed_password = Column(String(255), nullable=False)
+
+    phone = Column(String(15), nullable=True)
 
     role = Column(String(30), default="user")
 

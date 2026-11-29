@@ -1,3 +1,4 @@
+from fastapi.middleware.cors import CORSMiddleware
 from models.review import Review
 from routes.reviews import router as reviews_router
 
@@ -18,6 +19,17 @@ app = FastAPI(
     title="Women Safety Platform",
     description="Women-for-Women Services and Safety Route Recommendations",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"]
 )
 
 # Create database tables
