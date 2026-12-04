@@ -228,3 +228,38 @@ venv/
 __pycache__/
 *.pyc
 *.db
+
+# Module B generated feature datasets
+module-b/data/features_grid.csv
+module-b/data/features_grid.parquet
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated ML datasets
+module-b/data/features_grid.csv
+module-b/data/features_grid.parquet
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Sensitive incident-level research data
+module-b/data/study_area_incidents.csv
+FIR_Details_Data.csv
