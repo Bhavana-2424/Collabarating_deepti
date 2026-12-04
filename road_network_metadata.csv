@@ -1,0 +1,16 @@
+Property,Details
+Project,Women Safety Platform - Module B
+Dataset,Bengaluru Road Network
+Data Source,OpenStreetMap
+Data Access Tool,OSMnx
+Study Area,Central Bengaluru
+Center Latitude,12.9716
+Center Longitude,77.5946
+Search Radius,3 km
+Network Type,Drive
+Coordinate System,WGS 84 / UTM Zone 43N
+EPSG Code,EPSG:32643
+Road Segments,20715
+Road Nodes,8269
+PostGIS Road Table,bengaluru_roads
+PostGIS Node Table,bengaluru_nodes

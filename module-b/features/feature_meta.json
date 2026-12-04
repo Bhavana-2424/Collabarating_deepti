@@ -1,0 +1,49 @@
+{
+  "built_by": "module-b/features/build_features.py",
+  "cell_deg": 0.005,
+  "cell_size_m_approx": 550,
+  "period": "W",
+  "rolling_windows_weeks": [
+    4,
+    12
+  ],
+  "crs_geographic": "EPSG:4326",
+  "crs_metric": "EPSG:32643",
+  "n_rows": 179046,
+  "n_cells": 441,
+  "n_periods": 406,
+  "target": "target (1 = >=1 women-relevant crime in this cell this week)",
+  "positive_rate": 0.0102,
+  "features": [
+    "n_women_crime_lag1",
+    "n_women_crime_lag2",
+    "n_women_crime_lag4",
+    "n_incidents_lag1",
+    "n_incidents_lag2",
+    "n_incidents_lag4",
+    "women_crime_sum_4w",
+    "women_crime_sum_12w",
+    "incidents_mean_4w",
+    "incidents_mean_12w",
+    "weeks_since_last_women_crime",
+    "cell_women_crime_mean",
+    "cell_incidents_mean",
+    "dist_nearest_station_m",
+    "stations_within_2km",
+    "neighbour_women_crime",
+    "cell_lat",
+    "cell_lon",
+    "month_sin",
+    "month_cos",
+    "week_sin",
+    "week_cos",
+    "year"
+  ],
+  "leakage_guard": "all history features are shift(>=1) within cell_id",
+  "not_available": [
+    "hour_of_day (source has no clock time)",
+    "street_lighting",
+    "poi_density (needs OSM, M3 task)"
+  ],
+  "parquet_written": false
+}

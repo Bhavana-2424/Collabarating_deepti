@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer - Women Safety Map</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>SafeHer - Women Safety Map</h1>
+    <p>Historical risk assessment and route recommendations</p>
+    <a href="../index.html" style="color:white;">
+        Back to Ride Booking
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="controls">
+        <h2>Location Selection</h2>
+
+        <label for="location">Starting Location</label>
+        <input type="text" id="location"
+               value="12.9716, 77.5946"
+               placeholder="Place name or latitude, longitude">
+
+        <label for="destination">Destination</label>
+        <input type="text" id="destination"
+               value="12.9815, 77.6068"
+               placeholder="Place name or latitude, longitude">
+
+        <label for="time">Travel Date and Time</label>
+        <input type="datetime-local" id="time">
+
+        <label for="preference">Route Preference</label>
+        <select id="preference">
+            <option value="balanced">Balanced Route</option>
+            <option value="shortest">Shortest Route</option>
+            <option value="lower_risk">Lower Risk Route</option>
+        </select>
+
+        <button id="searchBtn">Check Historical Risk and Routes</button>
+
+        <p>
+            Study area: Central Bengaluru, within 3 km of
+            the selected study centre.
+        </p>
+
+        <p>
+            Risk scores are based on historical data through 2023.
+            They do not change with the selected travel time
+            and do not guarantee safety.
+        </p>
+    </section>
+
+    <section class="map-section">
+        <h2>Safety Map</h2>
+
+        <div class="layers">
+            <label>
+                <input type="checkbox" id="riskLayer" checked>
+                Show Assessed Risk Zones
+            </label>
+
+            <label>
+                <input type="checkbox" id="routeLayer" checked>
+                Show Routes
+            </label>
+        </div>
+
+        <p>Click the map to select a starting location and destination.</p>
+
+        <div id="map"></div>
+    </section>
+
+    <section class="risk-section">
+        <h2>Historical Risk Information</h2>
+        <p id="riskStatus">Select locations to check risk.</p>
+        <p id="riskExplanation"></p>
+    </section>
+
+    <section class="routes-section">
+        <h2>Alternative Routes</h2>
+        <div id="routes">
+            <p>Route information will appear here.</p>
+        </div>
+    </section>
+
+    <p id="message" role="status"></p>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

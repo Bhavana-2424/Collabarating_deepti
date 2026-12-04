@@ -1,0 +1,229 @@
+{
+  "generated_by": "module-b/models/train.py",
+  "target": "target",
+  "target_meaning": ">=1 women-relevant crime in this ~550 m cell this week",
+  "n_rows": 179046,
+  "n_features": 24,
+  "features": [
+    "cell_lat",
+    "cell_lon",
+    "year",
+    "month",
+    "weekofyear",
+    "quarter",
+    "n_women_crime_lag1",
+    "n_women_crime_lag2",
+    "n_women_crime_lag4",
+    "n_incidents_lag1",
+    "n_incidents_lag2",
+    "n_incidents_lag4",
+    "women_crime_sum_4w",
+    "women_crime_sum_12w",
+    "incidents_mean_4w",
+    "incidents_mean_12w",
+    "weeks_since_last_women_crime",
+    "cell_women_crime_mean",
+    "cell_incidents_mean",
+    "neighbour_women_crime",
+    "month_sin",
+    "month_cos",
+    "week_sin",
+    "week_cos"
+  ],
+  "positive_rate": 0.01025,
+  "splits": {
+    "time": "train <=2022, test 2023",
+    "location": "5 longitude bands, band 0 held out entirely"
+  },
+  "threshold_policy": "operating threshold = 40th percentile of TRAIN probabilities (targets ~60% recall); never tuned on test",
+  "metrics": {
+    "time": {
+      "baseline_rate": {
+        "n": 22932,
+        "positives": 468,
+        "pr_auc": 0.0204,
+        "roc_auc": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.020127,
+        "tp": 0,
+        "fp": 0,
+        "fn": 468,
+        "tn": 22464
+      },
+      "logreg": {
+        "n": 22932,
+        "positives": 468,
+        "pr_auc": 0.0543,
+        "roc_auc": 0.7261,
+        "precision": 0.0335,
+        "recall": 0.8077,
+        "f1": 0.0643,
+        "brier": 0.33612,
+        "tp": 378,
+        "fp": 10919,
+        "fn": 90,
+        "tn": 11545,
+        "threshold_from_train": 0.5413
+      },
+      "random_forest": {
+        "n": 22932,
+        "positives": 468,
+        "pr_auc": 0.0402,
+        "roc_auc": 0.6991,
+        "precision": 0.0658,
+        "recall": 0.0107,
+        "f1": 0.0184,
+        "brier": 0.092021,
+        "tp": 5,
+        "fp": 71,
+        "fn": 463,
+        "tn": 22393,
+        "threshold_from_train": 0.6235
+      },
+      "xgboost": {
+        "n": 22932,
+        "positives": 468,
+        "pr_auc": 0.0418,
+        "roc_auc": 0.6973,
+        "precision": 0.0389,
+        "recall": 0.4444,
+        "f1": 0.0715,
+        "brier": 0.067555,
+        "tp": 208,
+        "fp": 5139,
+        "fn": 260,
+        "tn": 17325,
+        "threshold_from_train": 0.3151
+      }
+    },
+    "location": {
+      "baseline_rate": {
+        "n": 42630,
+        "positives": 522,
+        "pr_auc": 0.0122,
+        "roc_auc": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.012102,
+        "tp": 0,
+        "fp": 0,
+        "fn": 522,
+        "tn": 42108
+      },
+      "logreg": {
+        "n": 42630,
+        "positives": 522,
+        "pr_auc": 0.0317,
+        "roc_auc": 0.7292,
+        "precision": 0.0247,
+        "recall": 0.6552,
+        "f1": 0.0476,
+        "brier": 0.253236,
+        "tp": 342,
+        "fp": 13520,
+        "fn": 180,
+        "tn": 28588,
+        "threshold_from_train": 0.5556
+      },
+      "random_forest": {
+        "n": 42630,
+        "positives": 522,
+        "pr_auc": 0.0304,
+        "roc_auc": 0.727,
+        "precision": 0.0391,
+        "recall": 0.0134,
+        "f1": 0.02,
+        "brier": 0.061226,
+        "tp": 7,
+        "fp": 172,
+        "fn": 515,
+        "tn": 41936,
+        "threshold_from_train": 0.6256
+      },
+      "xgboost": {
+        "n": 42630,
+        "positives": 522,
+        "pr_auc": 0.0314,
+        "roc_auc": 0.7243,
+        "precision": 0.0341,
+        "recall": 0.2835,
+        "f1": 0.0609,
+        "brier": 0.045602,
+        "tp": 148,
+        "fp": 4193,
+        "fn": 374,
+        "tn": 37915,
+        "threshold_from_train": 0.3469
+      }
+    }
+  },
+  "feature_importance_top15": [
+    {
+      "feature": "cell_incidents_mean",
+      "importance": 0.15217
+    },
+    {
+      "feature": "incidents_mean_12w",
+      "importance": 0.14877
+    },
+    {
+      "feature": "cell_women_crime_mean",
+      "importance": 0.0924
+    },
+    {
+      "feature": "weeks_since_last_women_crime",
+      "importance": 0.0788
+    },
+    {
+      "feature": "incidents_mean_4w",
+      "importance": 0.07027
+    },
+    {
+      "feature": "cell_lat",
+      "importance": 0.06148
+    },
+    {
+      "feature": "cell_lon",
+      "importance": 0.06069
+    },
+    {
+      "feature": "year",
+      "importance": 0.05257
+    },
+    {
+      "feature": "weekofyear",
+      "importance": 0.04595
+    },
+    {
+      "feature": "week_sin",
+      "importance": 0.04261
+    },
+    {
+      "feature": "week_cos",
+      "importance": 0.04146
+    },
+    {
+      "feature": "n_incidents_lag1",
+      "importance": 0.0228
+    },
+    {
+      "feature": "n_incidents_lag2",
+      "importance": 0.02132
+    },
+    {
+      "feature": "n_incidents_lag4",
+      "importance": 0.02049
+    },
+    {
+      "feature": "month",
+      "importance": 0.0197
+    }
+  ],
+  "do_not_report": [
+    "random-split accuracy (meaningless at 1.1% positives)",
+    "accuracy from a majority-class predictor (would be 98.9% and useless)"
+  ]
+}

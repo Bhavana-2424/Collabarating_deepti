@@ -1,0 +1,47 @@
+
+WOMEN SAFETY PLATFORM - MODULE B
+MEMBER 3: GEOSPATIAL DATA ENGINEERING
+
+1. DATA SOURCE
+OpenStreetMap using OSMnx.
+
+2. STUDY AREA
+Central Bengaluru, 3 km radius.
+Center: 12.9716, 77.5946
+
+3. COORDINATE SYSTEM
+WGS 84 / UTM Zone 43N
+EPSG:32643
+
+4. ROAD NETWORK
+Nodes: 8269
+Edges: 20715
+Graph type: MultiDiGraph
+Weakly connected components: 1
+Missing edge lengths: 0
+
+5. POSTGIS TABLES
+bengaluru_roads
+bengaluru_nodes
+
+6. EXPORTED FILES
+bengaluru_roads.gpkg
+bengaluru_nodes.gpkg
+road_network_metadata.csv
+bengaluru_road_graph.graphml
+
+7. RISK INTEGRATION
+Risk-related fields prepared:
+risk_score
+risk_level
+hotspot_count
+
+Actual risk mapping is pending Member 4 hotspot data.
+
+8. STATUS
+Road network extraction, processing,
+storage, export and graph validation completed.
+
+Note: The study area covers central Bengaluru,
+not the entire city. OpenStreetMap attribution
+and ODbL licence requirements apply.

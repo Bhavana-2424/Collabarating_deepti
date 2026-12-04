@@ -1,0 +1,19 @@
+{
+  "study_area": {
+    "lat_min": 12.91,
+    "lat_max": 13.01,
+    "lon_min": 77.53,
+    "lon_max": 77.63
+  },
+  "train_years": [
+    2016,
+    2023
+  ],
+  "rows": 46649,
+  "rows_in_modelling_window": 43265,
+  "women_crime_rows": 2117,
+  "police_stations": 102,
+  "date_min": "2016-01-01",
+  "date_max": "2024-03-10",
+  "generated_by": "module-b/preprocessing/clean.py"
+}

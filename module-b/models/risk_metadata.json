@@ -1,0 +1,10 @@
+{
+  "model": "Logistic Regression",
+  "model_version": "logreg-v1.0",
+  "training_period": "2016-2022",
+  "scoring_period": "2023",
+  "total_cells": 441,
+  "score_type": "Relative historical risk percentile",
+  "cell_deg": 0.005,
+  "limitations": "Based on historical reported incidents. Not a live crime prediction or safety guarantee."
+}

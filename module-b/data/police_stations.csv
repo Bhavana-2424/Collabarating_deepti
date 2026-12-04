@@ -1,0 +1,103 @@
+district,police_station,unit_id,station_lat,station_lon,incidents,women_crime_incidents
+Bengaluru City,Byatarayanapura  PS,1418,12.952678,77.543299,2188,106
+Bengaluru City,Basaveshwara Nagar PS,1426,12.991666,77.543008,1804,112
+Bengaluru City,City Market PS,1432,12.967705,77.576861,1686,23
+Bengaluru City,Adugodi PS,1382,12.944022,77.607903,1543,120
+Bengaluru City,Jayanagar PS,1372,12.926461,77.582519,1447,56
+Bengaluru City,Kalasipalya PS,1431,12.958846,77.580913,1415,31
+Bengaluru City,Kempapura Agrahara PS,1427,12.970811,77.558678,1361,71
+Bengaluru City,Ashoknagar PS,1389,12.962109,77.607262,1293,84
+Bengaluru City,Girinagar PS,1368,12.935075,77.542421,1155,84
+Bengaluru City,Basavanagudi PS,1376,12.942163,77.573107,1143,36
+Bengaluru City,Vyalikaval PS,1395,13.001185,77.57737,1021,86
+Bengaluru City,Halasurgate PS,1386,12.968774,77.58367,1013,29
+Bengaluru City,Viveknagar PS,1390,12.952567,77.621506,980,66
+Bengaluru City,Rajajinagar PS,1360,12.986946,77.556753,949,61
+Bengaluru City,Vishveshwarapuram PS,1365,12.956555,77.574368,918,28
+Bengaluru City,Suddaguntepalya PS,2197,12.92516,77.606098,893,41
+Bengaluru City,Mico Layout PS,1381,12.918679,77.607577,839,44
+Bengaluru City,Halasur PS,1410,12.97498,77.623026,810,28
+Bengaluru City,Channammanakere Achu Kattu PS,1797,12.926929,77.552181,721,38
+Bengaluru City,High Grounds PS,1394,12.989062,77.587928,693,27
+Bengaluru City,Hanumanthanagar PS,1366,12.94216,77.557837,685,47
+Bengaluru City,Subramanyanagar PS,1361,13.002306,77.556099,681,22
+Bengaluru City,Magadi Road Traffic PS,1790,12.974822,77.553328,655,0
+Bengaluru City,Seshadripuram PS,1393,12.98972,77.575595,645,17
+Bengaluru City,Chamarajpet PS,1364,12.958918,77.561615,639,23
+Bengaluru City,Upparpet Traffic PS,1791,12.971871,77.573064,635,0
+Bengaluru City,Banashankari Traffic PS,1783,12.927687,77.556185,622,0
+Bengaluru City,Wilsongarden PS,1388,12.952419,77.59434,598,31
+Bengaluru City,Cubbon Park PS,1398,12.974285,77.600687,568,29
+Bengaluru City,Vijayanagar PS,1424,12.969189,77.539042,541,35
+Bengaluru City,Commercial Street PS,1400,12.982612,77.606394,531,9
+Bengaluru City,Cottonpet PS,1417,12.969229,77.570089,530,34
+Bengaluru City,Govindaraja Nagar PS,2303,12.973038,77.536063,522,34
+Bengaluru City,Koramangala PS,1383,12.93684,77.620113,487,34
+Bengaluru City,Kempegowda Nagar PS,1367,12.951865,77.562928,476,32
+Bengaluru City,Banashankari PS,1375,12.92549,77.567213,471,38
+Bengaluru City,Basavanagudi Traffic PS,1784,12.94414,77.569048,461,0
+Bengaluru City,Upparpet PS,1430,12.974042,77.574974,444,20
+Bengaluru City,J.C. Nagar PS,1351,13.003044,77.599805,436,28
+Bengaluru City,South CEN Crime PS,2258,12.930647,77.564186,414,0
+Bengaluru City,Malleshwaram PS,1357,12.999386,77.568985,401,20
+Bengaluru City,Sampangiramanagar PS,1391,12.964008,77.590693,392,19
+Bengaluru City,S.J. Park PS,1392,12.963387,77.583914,379,8
+Bengaluru City,Nandini Layout PS,1363,13.009125,77.535935,373,43
+Bengaluru City,Madivala PS,1380,12.922371,77.616136,368,23
+Bengaluru City,Shivajinagar Traffic PS,1771,12.983021,77.604758,354,0
+Bengaluru City,Srirampura PS,1358,12.988994,77.565562,325,29
+Bengaluru City,Chandra Layout PS,1420,12.958251,77.533734,321,32
+Bengaluru City,Shankarpura PS,1369,12.952534,77.570388,309,5
+Bengaluru City,V V Puram Traffic PS,1785,12.957177,77.575804,307,0
+Bengaluru City,City Market Traffic PS,1789,12.96222,77.578163,293,0
+Bengaluru City,Bharathi Nagar PS,1401,12.986968,77.607911,287,7
+Bengaluru City,Halasur Gate Traffic PS,1769,12.967144,77.586221,287,0
+Bengaluru City,Rajajinagar Traffic PS,1781,12.993842,77.551751,287,0
+Bengaluru City,Byatrarayanapura Traffic PS,1787,12.948952,77.538626,285,0
+Bengaluru City,Subramanyapura PS,1379,12.919864,77.552774,278,26
+Bengaluru City,Halasur Traffic PS,1775,12.972781,77.621959,276,0
+Bengaluru City,Vijayanagar Traffic PS,1792,12.97925,77.540539,273,0
+Bengaluru City,Vidhana Soudha PS,1397,12.981911,77.591988,266,9
+Karnataka Railways,Bengaluru City Rly PS,241,12.977169,77.566862,247,0
+Bengaluru City,Chickpet Traffic PS,1788,12.964343,77.565488,241,0
+Bengaluru City,Jagajeevanram Nagar PS,1421,12.963842,77.553649,228,13
+Bengaluru City,Siddapura PS,1385,12.940632,77.588821,225,21
+Bengaluru City,Thilaknagar PS,1384,12.925582,77.591461,219,8
+Bengaluru City,Central CEN Crime PS,2146,12.966854,77.587083,215,0
+Bengaluru City,Devarajeevanahalli PS,1402,13.007694,77.609027,213,14
+Bengaluru City,Magadi Road PS,1425,12.979623,77.552948,213,9
+Bengaluru City,Kamakshipalya PS,1428,12.985066,77.534464,196,20
+Bengaluru City,West CEN Crime PS,2148,12.98706,77.539956,180,0
+Bengaluru City,Pulakeshinagar  PS,1399,12.997886,77.618014,171,9
+Bengaluru City,Sadashivanagar Traffic PS,1768,13.003527,77.581203,170,0
+Bengaluru City,Mico Layout Traffic PS,1764,12.922397,77.601636,163,0
+Bengaluru City,Jayaprakash Nagar PS,1373,12.916272,77.583882,159,4
+Bengaluru City,Madivala Traffic PS,1763,12.92138,77.62079,159,0
+Bengaluru City,Mahalakshmipuram PS,1359,13.002057,77.542622,156,14
+Bengaluru City,Kumaraswamy Layout PS,1378,12.920143,77.56786,155,11
+Bengaluru City,High Grounds Traffic PS,1767,12.988697,77.58415,143,0
+Bengaluru City,Wilsongarden Traffic PS,1765,12.951884,77.592651,139,0
+Bengaluru City,R.T.Nagar Traffic PS,1780,13.003335,77.594338,138,0
+Bengaluru City,Malleshwaram Traffic PS,1778,12.997316,77.562886,132,0
+Bengaluru City,Adugodi Traffic PS,1762,12.93751,77.615607,130,0
+Bengaluru City,Sadashivanagar PS,1396,13.00576,77.583607,130,3
+Bengaluru City,Shivajinagar PS,1403,12.98702,77.602535,125,2
+Bengaluru City,Pulakeshinagar Traffic PS,1772,12.99546,77.613794,124,0
+Bengaluru City,Ashoknagar Traffic PS,1761,12.966035,77.607691,94,0
+Bengaluru City,Jayanagar Traffic PS,1786,12.923518,77.583814,89,0
+Bengaluru City,SouthEast CEN Crime PS,2259,12.92652,77.608112,82,0
+Bengaluru City,Basavanagudi Women PS,1377,12.938997,77.566843,79,76
+Bengaluru City,Cubbonpark Traffic PS,1766,12.978539,77.59653,66,0
+Bengaluru City,Kumaraswamy Layout Traffic PS,1795,12.914583,77.556949,65,0
+Karnataka Railways,Bengaluru Cantonment Rly PS,245,12.996039,77.606717,64,2
+Bengaluru City,Kadugondana Halli PS,1407,13.00584,77.616346,60,5
+Bengaluru City,Bommanahalli PS,2141,12.914452,77.620577,47,3
+Bengaluru City,Chickpet PS,1429,12.970386,77.576971,41,0
+Bengaluru City,East Zone Women PS,1387,12.965499,77.605788,37,35
+Bengaluru City,HSR Layout PS,1796,12.919627,77.62153,35,0
+Bengaluru City,Banaswadi PS,1406,13.000187,77.616628,28,2
+Bengaluru City,Cyber Crime Police Station,2200,12.972534,77.598963,27,0
+Bengaluru City,Victoria Hospital PS,1371,12.962162,77.57353,27,0
+Bengaluru City,Kamakshipalya Traffic PS,1793,12.972985,77.561231,24,0
+Bengaluru City,Marathahalli PS,2199,12.931622,77.593091,21,3
+Bengaluru City,Annapoorneshwari Nagar PS,2188,12.96423,77.56588,20,0

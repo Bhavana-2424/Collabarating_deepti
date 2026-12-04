@@ -1,3 +1,5 @@
+from routes import risk, routing
+
 from fastapi.middleware.cors import CORSMiddleware
 from models.review import Review
 from routes.reviews import router as reviews_router
@@ -40,6 +42,8 @@ app.include_router(auth_router)
 app.include_router(providers_router)
 app.include_router(bookings_router)
 app.include_router(reviews_router)
+app.include_router(risk.router)
+app.include_router(routing.router)
 
 @app.get("/")
 def home():
