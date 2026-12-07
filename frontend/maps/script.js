@@ -1,5 +1,9 @@
 const API_BASE = "http://127.0.0.1:8000";
 
+if (new URLSearchParams(location.search).get("embedded") === "1") {
+    document.getElementById("backToRides").hidden = true;
+}
+
 const CENTER = [12.9716, 77.5946];
 const CELL_DEG = 0.005;
 

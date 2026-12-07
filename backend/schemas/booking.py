@@ -1,4 +1,6 @@
-from datetime import date, time, datetime
+from datetime import date, time, datetime, timezone, timedelta
+
+BENGALURU_TIME = timezone(timedelta(hours=5, minutes=30))
 from pydantic import BaseModel, Field, model_validator
 from typing import Literal
 
@@ -13,6 +15,8 @@ class BookingBase(BaseModel):
     ride_time: time
 
     ride_type: str = Field(min_length=2, max_length=50)
+    booked_for: Literal["self", "other"] = "self"
+    ride_language: Literal["Kannada", "English"] | None = None
     seats: int = Field(default=1, ge=1, le=6)
 
     payment_method: str = Field(min_length=2, max_length=50)
@@ -26,7 +30,7 @@ class BookingCreate(BookingBase):
         if self.ride_time.tzinfo is not None:
             raise ValueError("Use local ride time")
 
-        if datetime.combine(self.ride_date, self.ride_time) <= datetime.now():
+        if datetime.combine(self.ride_date, self.ride_time) <= datetime.now(BENGALURU_TIME).replace(tzinfo=None):
             raise ValueError("Ride must be scheduled in the future")
 
         if self.pickup.strip().lower() == self.destination.strip().lower():

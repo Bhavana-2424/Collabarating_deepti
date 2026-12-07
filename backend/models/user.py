@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, DateTime, LargeBinary, Boolean
 from sqlalchemy.sql import func
 from database.connection import Base
 
@@ -17,5 +17,8 @@ class User(Base):
     phone = Column(String(15), nullable=True)
 
     role = Column(String(30), default="user")
+
+    self_declared_woman = Column(Boolean, nullable=True)
+    profile_photo = Column(LargeBinary, nullable=True)
 
     created_at = Column(DateTime(timezone=True), server_default=func.now())

@@ -23,6 +23,8 @@ class Booking(Base):
     ride_time = Column(String(20), nullable=False)
 
     ride_type = Column(String(50), nullable=False)
+    booked_for = Column(String(10), nullable=False, default="self", server_default="self")
+    ride_language = Column(String(12), nullable=True)
     seats = Column(Integer, default=1)
     payment_method = Column(String(50), nullable=False)
 

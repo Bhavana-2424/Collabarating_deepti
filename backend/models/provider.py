@@ -1,4 +1,5 @@
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, Float
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, Float, LargeBinary
+from sqlalchemy.orm import deferred
 from database.connection import Base
 
 
@@ -25,3 +26,4 @@ class Provider(Base):
     fare_per_km = Column(Float, nullable=False)
     available = Column(Boolean, default=True)
     verified = Column(Boolean, default=False)
+    licence_photo = deferred(Column(LargeBinary, nullable=True))

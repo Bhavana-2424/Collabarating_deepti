@@ -3,7 +3,7 @@ from sqlalchemy import func
 from models.review import Review
 from models.booking import Booking
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
@@ -14,8 +14,12 @@ from schemas.provider import (
     ProviderCreate,
     ProviderResponse,
     ProviderUpdate,
-    AvailabilityUpdate
+    AvailabilityUpdate,
+    AdminFareUpdate,
+    AdminProviderResponse,
+    DriverLicenceUpload
 )
+from utils.images import decode_jpeg
 from utils.dependencies import get_current_user, get_admin_user
 
 router = APIRouter(
@@ -43,7 +47,10 @@ def register_provider(
 
     new_provider = Provider(
         user_id=current_user.id,
-        **provider.model_dump(),
+        **provider.model_dump(exclude={"available", "licence_image"}),
+        licence_photo=decode_jpeg(provider.licence_image, max_bytes=2_000_000, max_side=1600),
+        fare_per_km=18.0,  # Sample rate until an administrator sets the actual rate.
+        available=False,
         verified=False
     )
 
@@ -161,6 +168,9 @@ def update_provider_profile(
             detail="Driver profile not found"
         )
 
+    if update.vehicle_type == "Cab" and provider.vehicle_type != "Cab":
+        raise HTTPException(422, "Cab is not available for new vehicle registrations")
+
     if (
         provider.vehicle_type != update.vehicle_type
         or provider.vehicle_number != update.vehicle_number
@@ -205,6 +215,9 @@ def update_availability(
             detail="Driver profile not found"
         )
 
+    if update.available and not provider.verified:
+        raise HTTPException(403, "Driver must be approved before going online")
+
     provider.available = update.available
 
     db.commit()
@@ -241,9 +254,77 @@ def verify_provider(
             detail="Driver not found"
         )
 
+    if provider.licence_photo is None:
+        raise HTTPException(409, "A licence photo must be on file before approval")
+
     provider.verified = True
 
     db.commit()
     db.refresh(provider)
 
     return provider
+
+@router.get("/admin", response_model=list[AdminProviderResponse])
+def list_drivers_for_admin(
+    db: Session = Depends(get_db),
+    admin: User = Depends(get_admin_user),
+):
+    rows = (
+        db.query(Provider, User.full_name, User.self_declared_woman, Provider.licence_photo.is_not(None))
+        .join(User, User.id == Provider.user_id)
+        .order_by(Provider.verified, Provider.id)
+        .all()
+    )
+    return [dict(ProviderResponse.model_validate(provider).model_dump(), full_name=name,
+                 licence_on_file=on_file, self_declared_woman=declared)
+            for provider, name, declared, on_file in rows]
+
+
+@router.patch("/{provider_id}/fare", response_model=ProviderResponse)
+def set_driver_fare(
+    provider_id: int,
+    update: AdminFareUpdate,
+    db: Session = Depends(get_db),
+    admin: User = Depends(get_admin_user),
+):
+    provider = db.get(Provider, provider_id)
+    if provider is None:
+        raise HTTPException(404, "Driver not found")
+    provider.fare_per_km = update.fare_per_km
+    db.commit()
+    db.refresh(provider)
+    return provider
+
+@router.get("/me/licence/status")
+def own_licence_status(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    row = (db.query(Provider.licence_photo.is_not(None))
+           .filter(Provider.user_id == current_user.id).one_or_none())
+    if row is None:
+        raise HTTPException(404, "Driver profile not found")
+    return {"on_file": row[0]}
+
+
+@router.put("/me/licence")
+def upload_own_licence(
+    upload: DriverLicenceUpload, db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    provider = db.query(Provider).filter(Provider.user_id == current_user.id).one_or_none()
+    if provider is None:
+        raise HTTPException(404, "Driver profile not found")
+    provider.licence_photo = decode_jpeg(upload.image, max_bytes=2_000_000, max_side=1600)
+    provider.verified = False
+    provider.available = False
+    db.commit()
+    return {"on_file": True}
+
+
+@router.get("/admin/{provider_id}/licence")
+def review_licence(
+    provider_id: int, db: Session = Depends(get_db), admin: User = Depends(get_admin_user),
+):
+    provider = db.get(Provider, provider_id)
+    if provider is None or provider.licence_photo is None:
+        raise HTTPException(404, "Licence photo not found")
+    return Response(content=provider.licence_photo, media_type="image/jpeg",
+                    headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})

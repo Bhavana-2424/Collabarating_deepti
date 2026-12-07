@@ -13,6 +13,9 @@ from schemas.booking import (
 )
 from utils.dependencies import get_current_user
 
+from schemas.booking import BENGALURU_TIME
+from services.trip_positions import clear_position
+
 router = APIRouter(
     prefix="/bookings",
     tags=["Ride Bookings"]
@@ -40,6 +43,10 @@ def create_booking(
     if provider.user_id == current_user.id:
         raise HTTPException(400, "You cannot book your own ride")
 
+    supported = {name.strip().casefold() for name in (provider.languages or "").split(",")}
+    if booking.ride_language and booking.ride_language.casefold() not in supported:
+        raise HTTPException(422, "This driver does not list the selected language")
+
     ride_date = booking.ride_date.isoformat()
     ride_time = booking.ride_time.strftime("%H:%M")
 
@@ -64,6 +71,8 @@ def create_booking(
         ride_time=ride_time,
         ride_type=booking.ride_type,
         seats=booking.seats,
+        booked_for=booking.booked_for,
+        ride_language=booking.ride_language,
         payment_method=booking.payment_method,
         notes=booking.notes,
         status="pending"
@@ -138,7 +147,7 @@ def update_booking_status(
             f"{booking.ride_date}T{booking.ride_time}"
         )
 
-        if scheduled_time <= datetime.now():
+        if scheduled_time <= datetime.now(BENGALURU_TIME).replace(tzinfo=None):
             raise HTTPException(400, "Ride time has passed")
 
     booking.status = update.status
@@ -167,6 +176,7 @@ def cancel_booking(
     if booking.status not in ["pending", "accepted"]:
         raise HTTPException(400, "This ride cannot be cancelled")
 
+    clear_position(booking.id)
     booking.status = "cancelled"
 
     db.commit()
@@ -199,9 +209,10 @@ def complete_booking(
         f"{booking.ride_date}T{booking.ride_time}"
     )
 
-    if scheduled_time > datetime.now():
+    if scheduled_time > datetime.now(BENGALURU_TIME).replace(tzinfo=None):
         raise HTTPException(400, "Ride time has not arrived")
 
+    clear_position(booking.id)
     booking.status = "completed"
 
     db.commit()
