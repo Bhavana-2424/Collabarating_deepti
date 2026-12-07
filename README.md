@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # SafeHer – Women Safety Platform
 
@@ -291,3 +292,7 @@ SafeHer provides historical risk information and
 route recommendations for academic demonstration
 purposes. It does not guarantee the safety of any
 location, journey or individual.
+=======
+# Collabarating_deepti
+Advanced
+>>>>>>> b782e0887a591ec87200146b33fcad76bacd4b39
